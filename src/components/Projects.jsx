@@ -1,155 +1,212 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
-import { FiGithub, FiExternalLink, FiChevronRight, FiChevronLeft, FiFileText } from 'react-icons/fi';
+import { FiArrowRight, FiCpu, FiRadio, FiSun, FiLayers } from 'react-icons/fi';
 
-const ImageCarousel = ({ images, altText }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
-  const nextImage = (e) => {
-    if (e) e.stopPropagation();
-    setCurrentIndex((prev) => (prev + 1) % images.length);
-  };
-
-  const prevImage = (e) => {
-    if (e) e.stopPropagation();
-    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
-  };
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      nextImage();
-    }, 3000); // Change image every 3 seconds
-    return () => clearInterval(timer);
-  }, [images]);
-
-  return (
-    <div className="w-full h-full relative overflow-hidden rounded-2xl shadow-md border border-[var(--color-border)] group-hover:shadow-xl transition-all duration-500 bg-[var(--color-surface)] group/carousel">
-      {images.map((img, index) => (
-        <img
-          key={index}
-          src={img}
-          alt={`${altText} slide ${index + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-            index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
-          }`}
-        />
-      ))}
-      
-      <button 
-        onClick={prevImage}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 backdrop-blur-sm hover:bg-black/50 text-white p-2 rounded-full shadow-lg opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 transform group-hover/carousel:translate-x-0 -translate-x-4 flex items-center justify-center cursor-pointer focus:outline-none"
-      >
-        <FiChevronLeft size={28} />
-      </button>
-
-      <button 
-        onClick={nextImage}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-black/30 backdrop-blur-sm hover:bg-black/50 text-white p-2 rounded-full shadow-lg opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 transform group-hover/carousel:translate-x-0 translate-x-4 flex items-center justify-center cursor-pointer focus:outline-none"
-      >
-        <FiChevronRight size={28} />
-      </button>
-    </div>
-  );
+const CATEGORY_ICONS = {
+  'data-science': FiCpu,
+  quantum: FiRadio,
+  'green-energy': FiSun,
+  software: FiLayers,
 };
 
-const Projects = () => {
-  const projects = portfolioData.projects;
+const CompactProjectCard = ({ project, onSelectProject }) => {
+  const Icon = CATEGORY_ICONS[project.category] || FiLayers;
+  const previewImg = Array.isArray(project.image) ? project.image[0] : project.image;
 
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.28 }}
+      className="group panel-surface rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#1d4ed8]/50 hover:shadow-xl hover:shadow-stone-900/[0.06] transition-all duration-300"
+    >
+      <button
+        type="button"
+        onClick={() => onSelectProject(project.id)}
+        className="w-full h-full text-left flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] rounded-2xl"
       >
-        <div className="flex flex-col items-start mb-12 w-full">
-          <span className="text-[var(--color-accent-1)] font-bold text-sm tracking-widest uppercase mb-2">Portfolio</span>
-          <div className="flex items-center gap-4 w-full">
-            <h2 className="text-3xl md:text-5xl font-extrabold text-[var(--color-text-main)] tracking-tight">
-              Featured Projects
-            </h2>
-            <div className="h-[2px] bg-gradient-to-r from-[var(--color-accent-1)]/40 to-transparent flex-grow max-w-md ml-4"></div>
+        <div>
+          {/* Unified 16:10 Cover Stage */}
+          <div className="relative w-full aspect-[16/10] overflow-hidden border-b border-black/10 bg-[#f4faec]">
+            {previewImg ? (
+              <img
+                src={previewImg}
+                alt={project.title}
+                loading="lazy"
+                className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${project.fitMode === 'contain' ? 'object-contain bg-white p-3' : 'object-cover'
+                  }`}
+              />
+            ) : (
+              <div className="w-full h-full bg-[#f4faec] p-6 flex flex-col justify-between relative">
+                <div className="flex items-center justify-between">
+                  <span className="p-3 rounded-xl bg-white border border-black/10 shadow-xs text-[#18181b] group-hover:text-[#1d4ed8] group-hover:border-[#1d4ed8]/30 transition-colors">
+                    <Icon size={20} />
+                  </span>
+                  {project.metric && (
+                    <span className="text-xs font-medium px-3 py-1 rounded-lg bg-white text-[#3f3f46] border border-black/10">
+                      {project.metric}
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <p className="text-xs font-medium text-[#52525b] mb-1.5">{project.badge}</p>
+                  <p className="text-base font-semibold text-[#18181b] line-clamp-2 leading-snug">
+                    {project.title}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Hover CTA Pill */}
+            <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/[0.06] transition-colors duration-300 flex items-end justify-end p-4">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#18181b] border border-[#e7e5e4] shadow-md translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-200">
+                <span>View Details</span>
+                <FiArrowRight size={13} className="text-[#1d4ed8]" />
+              </span>
+            </div>
+          </div>
+
+          {/* Card Body */}
+          <div className="p-6 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#eef7df] text-[#18181b] border border-black/10">
+                {project.badge}
+              </span>
+              {previewImg && project.metric && (
+                <span className="text-xs font-medium text-[#52525b]">{project.metric}</span>
+              )}
+            </div>
+
+            <h3 className="text-xl font-bold text-[#18181b] group-hover:text-[#1d4ed8] transition-colors leading-snug mb-2 line-clamp-2">
+              {project.title}
+            </h3>
+
+            <p className="text-[15px] text-[#52525b] leading-relaxed line-clamp-2">
+              {project.description}
+            </p>
           </div>
         </div>
 
-        <div className="space-y-24">
-          {projects.map((project, index) => (
-            <div 
-              key={project.id} 
-              className={`flex flex-col ${index % 2 !== 0 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-8 lg:gap-12 relative`}
-            >
-              {/* Mobile Title (visible only on small screens) */}
-              <div className="w-full block lg:hidden text-left z-20">
-                <p className="text-[var(--color-accent-2)] font-medium text-sm mb-2 uppercase tracking-wide">Featured Project</p>
-                <h3 className="text-2xl font-bold text-[var(--color-text-main)] hover:text-[var(--color-accent-1)] transition-colors">
-                  {project.title}
-                </h3>
-              </div>
+        {/* Card Footer */}
+        <div className="px-6 pb-6 pt-3.5 border-t border-black/[0.06] flex items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 4).map((t) => (
+              <span
+                key={t}
+                className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#eef7df]/80 text-[#3f3f46]"
+              >
+                {t}
+              </span>
+            ))}
+            {project.tech.length > 4 && (
+              <span className="text-xs font-medium px-2.5 py-1 rounded-md bg-[#f4faec] text-[#52525b]">
+                +{project.tech.length - 4}
+              </span>
+            )}
+          </div>
+          <FiArrowRight
+            size={17}
+            className="shrink-0 text-[#71717a] group-hover:text-[#1d4ed8] group-hover:translate-x-1 transition-all"
+          />
+        </div>
+      </button>
+    </motion.article>
+  );
+};
 
-              {/* Project Image */}
-              <div className="w-full lg:w-3/5 relative group cursor-pointer aspect-video">
-                <div className="absolute inset-0 bg-white/10 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-300 rounded-2xl z-20 pointer-events-none"></div>
-                
-                {Array.isArray(project.image) ? (
-                  <ImageCarousel images={project.image} altText={project.title} />
-                ) : (
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover rounded-2xl shadow-md border border-[var(--color-border)] filter group-hover:shadow-xl transition-all duration-500"
+const Projects = ({ onSelectProject }) => {
+  const { projects, projectCategories } = portfolioData;
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const filteredProjects =
+    activeCategory === 'all'
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  const getCategoryCount = (catId) =>
+    catId === 'all' ? projects.length : projects.filter((p) => p.category === catId).length;
+
+  return (
+    <section id="projects" className="py-10 sm:py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full min-w-0 relative z-10">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="mb-8">
+          <h2
+            id="projects-heading"
+            tabIndex={-1}
+            className="text-[clamp(1.85rem,3vw,2.35rem)] font-bold text-[#18181b] leading-tight focus:outline-none"
+          >
+            Projects &amp; Research
+          </h2>
+          <p className="text-[#52525b] text-base mt-2">
+            Hover over any card and click to open its full interactive detail page.
+          </p>
+        </div>
+
+        {/* Single-Row Accessible Category Tablist */}
+        <div
+          role="tablist"
+          aria-label="Project categories"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-3 mb-9 border-b border-black/10"
+        >
+          {projectCategories.map((cat) => {
+            const isSelected = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                role="tab"
+                id={`tab-${cat.id}`}
+                aria-selected={isSelected}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`relative isolate flex-none cursor-pointer px-4 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 ${isSelected
+                  ? 'text-white'
+                  : 'text-[#3f3f46] hover:text-[#18181b] hover:bg-white/60'
+                  }`}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="projectCategoryPill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-[#18181b] z-0"
                   />
                 )}
-              </div>
+                <span className="relative z-10">{cat.label}</span>
+                <span
+                  className={`relative z-10 text-xs px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/20 text-white' : 'bg-white/70 text-[#3f3f46]'
+                    }`}
+                >
+                  {getCategoryCount(cat.id)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-              {/* Project Content */}
-              <div className={`w-full lg:w-2/5 flex flex-col ${index % 2 !== 0 ? 'lg:items-start text-left' : 'lg:items-end lg:text-right'} z-20`}>
-                <p className="hidden lg:block text-[var(--color-accent-2)] font-medium text-sm mb-2 uppercase tracking-wide">Featured Project</p>
-                <h3 className="hidden lg:block text-3xl font-bold text-[var(--color-text-main)] mb-6 hover:text-[var(--color-accent-1)] transition-colors">
-                  {project.title}
-                </h3>
-                
-                <div className="bg-[var(--color-surface)] p-6 rounded-2xl shadow-sm border border-[var(--color-border)] mb-6 lg:-ml-12 lg:mr-0 z-20 hover:border-[var(--color-accent-1)] transition-colors w-full">
-                  <p className="text-[var(--color-text-muted)] text-base leading-relaxed font-medium">
-                    {project.description}
-                  </p>
-                  <ul className="mt-4 space-y-2 text-sm text-[var(--color-text-main)] text-left">
-                    {project.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3 justify-start font-medium">
-                        <span className="text-[var(--color-accent-1)] mt-0.5 font-bold">▸</span> 
-                        <span className="leading-relaxed">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className={`flex flex-wrap gap-3 mb-6 text-sm font-bold ${index % 2 !== 0 ? 'justify-start' : 'lg:justify-end'}`}>
-                  {project.tech.map((tech, idx) => (
-                    <span key={idx} className="bg-gradient-to-r from-[var(--color-accent-1)] to-[var(--color-accent-2)] text-white px-4 py-1.5 rounded-full shadow-sm">{tech}</span>
-                  ))}
-                </div>
-
-                <div className={`flex items-center gap-4 ${index % 2 !== 0 ? 'justify-start' : 'lg:justify-end'}`}>
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="bg-[#24292e] text-white p-2.5 rounded-full shadow-sm hover:bg-[var(--color-accent-1)] hover:-translate-y-1 hover:shadow-md transition-all duration-300" title="Source Code">
-                      <FiGithub size={22} />
-                    </a>
-                  )}
-                  {project.report && (
-                    <a href={project.report} target="_blank" rel="noopener noreferrer" className="bg-[#475569] text-white p-2.5 rounded-full shadow-sm hover:bg-[var(--color-accent-1)] hover:-translate-y-1 hover:shadow-md transition-all duration-300" title="Project Report / Document">
-                      <FiFileText size={22} />
-                    </a>
-                  )}
-                  {project.live && (
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="bg-[#0071e3] text-white p-2.5 rounded-full shadow-sm hover:bg-[var(--color-accent-2)] hover:-translate-y-1 hover:shadow-md transition-all duration-300" title="Live Preview">
-                      <FiExternalLink size={22} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* Strictly 2 Projects Per Row Grid */}
+        <div
+          role="tabpanel"
+          aria-labelledby={`tab-${activeCategory}`}
+          className="grid grid-cols-1 md:grid-cols-2 gap-7"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <CompactProjectCard
+                key={project.id}
+                project={project}
+                onSelectProject={onSelectProject}
+              />
+            ))}
+          </AnimatePresence>
         </div>
       </motion.div>
     </section>

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Root source slide decks (deployed copies live in public/docs/)
+Copy of B23ph1019_qkd-project_completed.pptx.pptx
+QKD_Atmospheric_Turbulence_Presentation.pptx
