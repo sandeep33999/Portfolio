@@ -1,5 +1,5 @@
 import resumePdf from '../assets/sandeep__Machine_learning_CV.pdf';
-import profilePic from '../assets/IMG_20260504_061737.jpg';
+import profilePic from '../assets/IMG_20260504_061737.png';
 
 import ecom1 from '../assets/e-commerce_data/Pasted image.png';
 import ecom2 from '../assets/e-commerce_data/Pasted image (2).png';
