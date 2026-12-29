@@ -1,26 +1,89 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-bg: #DCEFC4;
-  --color-surface: #ffffff;
-  --color-surface-alt: #eef7df;
-  --color-border: rgba(24, 24, 27, 0.12);
-  --color-border-strong: rgba(24, 24, 27, 0.22);
-  --color-text-main: #18181b;
-  --color-text-muted: #3f3f46;
-  --color-text-dim: #52525b;
-  --color-accent: #1d4ed8;
-
   --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   Theme Tokens — Light (Pure White) & Dark (Editorial Charcoal)
+   Automatically synced with OS prefers-color-scheme + manual override
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-sidebar-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f5f7;
+  --color-surface-hover: #eceef2;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-text-main: #18181b;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #52525b;
+  --color-text-dim: #71717a;
+  --color-accent: #2563eb;
+  --color-accent-soft: rgba(37, 99, 235, 0.1);
+  --color-nav-active-bg: #e7e9ee;
+  --color-nav-active-text: #111827;
+  --color-nav-text: #52525b;
+  --color-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --color-shadow-hover: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+  --map-blue-bg: rgba(59, 130, 246, 0.075);
+  --map-blue-border: rgba(37, 99, 235, 0.34);
+  --map-blue-text: #1d4ed8;
+  --map-amber-bg: rgba(245, 158, 11, 0.085);
+  --map-amber-border: rgba(217, 119, 6, 0.36);
+  --map-amber-text: #b45309;
+  --map-mint-bg: rgba(16, 185, 129, 0.08);
+  --map-mint-border: rgba(5, 150, 105, 0.34);
+  --map-mint-text: #047857;
+  --map-rose-bg: rgba(244, 63, 94, 0.08);
+  --map-rose-border: rgba(225, 29, 72, 0.34);
+  --map-rose-text: #be123c;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-bg: #1b1b1e;
+  --color-sidebar-bg: #1e1e21;
+  --color-surface: #222226;
+  --color-surface-alt: #28282d;
+  --color-surface-hover: #303037;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
+  --color-text-main: #e4e4e7;
+  --color-text-secondary: #c4c4cc;
+  --color-text-muted: #a1a1aa;
+  --color-text-dim: #7c7c85;
+  --color-accent: #60a5fa;
+  --color-accent-soft: rgba(96, 165, 250, 0.14);
+  --color-nav-active-bg: #2e2e33;
+  --color-nav-active-text: #f4f4f5;
+  --color-nav-text: #9a9aa4;
+  --color-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --color-shadow-hover: 0 14px 28px -14px rgba(0, 0, 0, 0.6);
+  --map-blue-bg: rgba(59, 130, 246, 0.11);
+  --map-blue-border: rgba(96, 165, 250, 0.35);
+  --map-blue-text: #93c5fd;
+  --map-amber-bg: rgba(245, 158, 11, 0.11);
+  --map-amber-border: rgba(251, 191, 36, 0.35);
+  --map-amber-text: #fcd34d;
+  --map-mint-bg: rgba(16, 185, 129, 0.11);
+  --map-mint-border: rgba(52, 211, 153, 0.35);
+  --map-mint-text: #6ee7b7;
+  --map-rose-bg: rgba(244, 63, 94, 0.11);
+  --map-rose-border: rgba(251, 113, 133, 0.36);
+  --map-rose-text: #fda4af;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
     overflow-x: clip;
+    background-color: var(--color-bg);
   }
 
   body {
@@ -32,6 +95,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   h1, h2, h3, h4 {
@@ -40,30 +104,28 @@
   }
 
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 4.5rem;
   }
 }
 
-/* Warm Architectural Card Surface */
+/* Adaptive Editorial Card Surface */
 .panel-surface {
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(24, 24, 27, 0.1);
-  box-shadow:
-    0 1px 2px rgba(24, 24, 27, 0.04),
-    0 10px 26px -14px rgba(24, 24, 27, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--color-shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Floating Light Glass Navbar */
-.glass-nav {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(24, 24, 27, 0.1);
-  box-shadow:
-    0 6px 22px -8px rgba(24, 24, 27, 0.08),
-    0 1px 2px rgba(24, 24, 27, 0.04);
+.panel-surface-interactive:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--color-shadow-hover);
+}
+
+/* Adaptive Sidebar Surface */
+.sidebar-surface {
+  background-color: var(--color-sidebar-bg);
+  border-color: var(--color-border);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 /* Native Modal Dialog Scroll Containment */
@@ -72,7 +134,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(24, 24, 27, 0.58);
+  background: rgba(9, 9, 11, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
@@ -97,12 +159,12 @@ dialog::backdrop {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: var(--color-border-strong);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: var(--color-text-dim);
 }
 
 .no-scrollbar {

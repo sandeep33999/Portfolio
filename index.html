@@ -2,12 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1b1e" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('theme-mode') || 'light';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Sandeep Prasad Gond — Software Developer, ML & Quantum Systems Researcher at IIT Jodhpur."
+      content="Sandeep Prasad Gond — Data Science, ML/DL & Quantum Cryptography at IIT Jodhpur."
     />
     <title>Sandeep Prasad Gond — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

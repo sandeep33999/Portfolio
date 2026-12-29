@@ -204,9 +204,9 @@ const ParticlePortrait = ({ src, alt }) => {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-[460px] aspect-[4/4.4] rounded-3xl panel-surface p-3 overflow-hidden"
+      className="relative w-full max-w-[440px] aspect-[4/4.3] rounded-3xl panel-surface p-3 overflow-hidden"
     >
-      <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#eef7df]">
+      <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#0f1016] ring-1 ring-white/10">
         <img
           src={src}
           alt={alt}

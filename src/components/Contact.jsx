@@ -11,9 +11,8 @@ import {
   FiLinkedin,
 } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
-import MagneticButton from './MagneticButton';
 
-const Contact = () => {
+const Contact = ({ standalone = false }) => {
   const { email, github, linkedin } = portfolioData.personal;
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState({ type: '', text: '' });
@@ -74,81 +73,89 @@ const Contact = () => {
     }
   };
 
+  const HeadingTag = standalone ? 'h1' : 'h2';
+
   return (
-    <section id="contact" className="pt-10 pb-14 sm:pt-12 sm:pb-16 px-4 sm:px-6 max-w-6xl mx-auto w-full min-w-0 relative z-10">
+    <section
+      id="contact"
+      className={`w-full min-w-0 ${standalone ? '' : 'py-10 border-t border-[var(--color-border)]'
+        }`}
+    >
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.35 }}
       >
-        <div className="mb-10">
-          <h2 className="text-[clamp(1.85rem,3vw,2.35rem)] font-bold text-[#18181b] leading-tight">
+        <div className="mb-6">
+          <HeadingTag
+            id={standalone ? 'contact-heading' : undefined}
+            tabIndex={standalone ? -1 : undefined}
+            className={`${standalone
+              ? 'text-3xl sm:text-[2.15rem]'
+              : 'text-[clamp(1.6rem,2.6vw,2rem)]'
+              } font-bold text-[var(--color-text-main)] leading-tight focus:outline-none`}
+          >
             Get In Touch
-          </h2>
+          </HeadingTag>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <p className="text-[#52525b] text-base sm:text-lg leading-relaxed">
-              My inbox is always open for software engineering roles, machine learning or quantum
-              research collaborations, and technical discussions.
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <div className="xl:col-span-5 space-y-4">
+            <p className="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed font-['Cambria',Georgia,serif]">
+              Open to working and learning in Data Science, ML/DL, Engineering, Quantum & Post-Quantum Cryptography, and emerging quantum technologies. Feel free to reach out!
             </p>
 
-            <motion.div
-              whileHover={{ y: -3 }}
-              className="panel-surface rounded-2xl p-5 flex items-center justify-between gap-3"
-            >
+            <div className="panel-surface rounded-2xl p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="p-2.5 rounded-xl bg-[#eef7df] text-[#1d4ed8] border border-black/10 shrink-0">
-                  <FiMail size={18} />
-                </span>
+                <FiMail size={18} className="text-[var(--color-text-muted)] shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-xs text-[#52525b] font-medium">Direct Email</p>
-                  <p className="text-sm font-semibold text-[#18181b] truncate">{email}</p>
+                  <p className="text-xs text-[var(--color-text-dim)] font-medium">Direct Email</p>
+                  <p className="text-sm font-semibold text-[var(--color-text-main)] truncate font-['Cambria',Georgia,serif]">
+                    {email}
+                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#eef7df] hover:bg-[#1d4ed8] hover:text-white text-[#18181b] border border-black/10 transition-colors cursor-pointer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--color-surface-alt)] hover:bg-[var(--color-accent)] hover:text-white text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors cursor-pointer"
               >
-                {copied ? <FiCheck size={14} className="text-emerald-600" /> : <FiCopy size={14} />}
+                {copied ? <FiCheck size={14} className="text-emerald-500" /> : <FiCopy size={14} />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
-            </motion.div>
+            </div>
 
-            <div className="flex flex-wrap gap-3">
-              <MagneticButton>
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl panel-surface text-sm font-semibold text-[#18181b] hover:text-[#1d4ed8] hover:border-[#1d4ed8]/40 transition-colors"
-                >
-                  <FiGithub size={16} />
-                  <span>GitHub</span>
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a
-                  href={linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl panel-surface text-sm font-semibold text-[#18181b] hover:text-[#1d4ed8] hover:border-[#1d4ed8]/40 transition-colors"
-                >
-                  <FiLinkedin size={16} />
-                  <span>LinkedIn</span>
-                </a>
-              </MagneticButton>
+            <div className="flex flex-wrap gap-2.5">
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl panel-surface panel-surface-interactive text-sm font-semibold text-[var(--color-text-main)] hover:text-[var(--color-accent)] transition-colors"
+              >
+                <FiGithub size={15} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl panel-surface panel-surface-interactive text-sm font-semibold text-[var(--color-text-main)] hover:text-[var(--color-accent)] transition-colors"
+              >
+                <FiLinkedin size={15} />
+                <span>LinkedIn</span>
+              </a>
             </div>
           </div>
 
-          <div className="lg:col-span-7 panel-surface p-6 sm:p-8 rounded-2xl">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div className="xl:col-span-7 panel-surface p-6 rounded-2xl">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-xs font-semibold text-[#3f3f46] mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                  >
                     Name
                   </label>
                   <input
@@ -158,12 +165,15 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[#f7fbf1] border border-black/10 rounded-xl px-4 py-3 text-sm text-[#18181b] placeholder:text-[#71717a] focus:outline-none focus:bg-white focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/15 transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold text-[#3f3f46] mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                  >
                     Email
                   </label>
                   <input
@@ -173,14 +183,17 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[#f7fbf1] border border-black/10 rounded-xl px-4 py-3 text-sm text-[#18181b] placeholder:text-[#71717a] focus:outline-none focus:bg-white focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/15 transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors"
                     placeholder="you@example.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-xs font-semibold text-[#3f3f46] mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                >
                   Message
                 </label>
                 <textarea
@@ -190,7 +203,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows="4"
-                  className="w-full bg-[#f7fbf1] border border-black/10 rounded-xl px-4 py-3 text-sm text-[#18181b] placeholder:text-[#71717a] focus:outline-none focus:bg-white focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/15 transition-colors resize-none"
+                  className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors resize-none"
                   placeholder="Write your message here..."
                 />
               </div>
@@ -198,22 +211,21 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#18181b] text-white hover:bg-[#1d4ed8] disabled:opacity-60 font-semibold text-sm sm:text-base py-3.5 px-6 rounded-xl transition-all duration-200 cursor-pointer shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[var(--color-text-main)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-white disabled:opacity-60 font-semibold text-sm py-3 px-6 rounded-xl transition-colors cursor-pointer"
               >
-                <FiSend size={16} />
+                <FiSend size={15} />
                 <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
 
               {status.text && (
                 <div
                   role="status"
-                  className={`flex items-center justify-center gap-2 text-sm font-medium pt-1 ${
-                    status.type === 'success'
-                      ? 'text-emerald-700'
-                      : status.type === 'error'
-                        ? 'text-rose-600'
-                        : 'text-[#1d4ed8]'
-                  }`}
+                  className={`flex items-center justify-center gap-2 text-sm font-medium pt-1 ${status.type === 'success'
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : status.type === 'error'
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : 'text-[var(--color-accent)]'
+                    }`}
                 >
                   {status.type === 'success' && <FiCheckCircle size={16} />}
                   {status.type === 'error' && <FiAlertCircle size={16} />}

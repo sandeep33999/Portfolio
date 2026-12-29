@@ -1,26 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link, scroller } from 'react-scroll';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiArrowUpRight } from 'react-icons/fi';
+import { FiMenu, FiX, FiUser } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
-
-const NAV_LINKS = [
-  { name: 'Home', to: 'hero' },
-  { name: 'Skills', to: 'skills' },
-  { name: 'Projects', to: 'projects' },
-  { name: 'Contact', to: 'contact' },
-];
+import { getNavSections } from '../data/sections';
 
 const BrandMark = () => (
   <svg
     viewBox="0 0 64 64"
     fill="none"
     aria-hidden="true"
-    className="w-8 h-8 rounded-xl shrink-0 shadow-xs"
+    className="w-8 h-8 rounded-xl shrink-0 ring-1 ring-white/15"
   >
     <defs>
       <linearGradient id="navBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#1E3A8A" />
+        <stop offset="0%" stopColor="#2563EB" />
         <stop offset="100%" stopColor="#0F172A" />
       </linearGradient>
     </defs>
@@ -31,9 +25,9 @@ const BrandMark = () => (
       rx="20"
       ry="10"
       transform="rotate(-28 32 32)"
-      stroke="#60A5FA"
+      stroke="#67E8F9"
       strokeWidth="2.2"
-      strokeOpacity="0.65"
+      strokeOpacity="0.72"
     />
     <circle cx="48" cy="21" r="3" fill="#34D399" />
     <path
@@ -45,10 +39,15 @@ const BrandMark = () => (
   </svg>
 );
 
-const Navbar = ({ isDetailPage = false, onNavigateHome }) => {
+const Navbar = ({ activeView = 'home', onNavigateHome, onNavigateProfile }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeNav, setActiveNav] = useState('hero');
+
+  const navSections = getNavSections();
+  const isHome = activeView === 'home';
+  const isProfile = activeView === 'profile';
+  const isDetail = activeView === 'project';
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -60,18 +59,18 @@ const Navbar = ({ isDetailPage = false, onNavigateHome }) => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 24);
-      if (!isDetailPage && window.scrollY < 100) {
+      if (isHome && window.scrollY < 100) {
         setActiveNav('hero');
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isDetailPage]);
+  }, [isHome]);
 
   const handleLinkClick = (sectionId) => {
     setActiveNav(sectionId);
     setIsOpen(false);
-    if (isDetailPage && onNavigateHome) {
+    if (!isHome && onNavigateHome) {
       onNavigateHome(sectionId);
       setTimeout(() => {
         scroller.scrollTo(sectionId, { smooth: true, duration: 500, offset: -85 });
@@ -79,92 +78,109 @@ const Navbar = ({ isDetailPage = false, onNavigateHome }) => {
     }
   };
 
+  const handleProfileClick = () => {
+    setIsOpen(false);
+    if (onNavigateProfile) {
+      onNavigateProfile();
+    }
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-[#1d4ed8] origin-left z-50"
+        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-blue-500 via-cyan-400 to-emerald-400 origin-left z-50"
         style={{ scaleX }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-3.5">
         <div
-          className={`pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-2xl px-3.5 sm:px-4.5 py-2.5 ${scrolled || isDetailPage
-            ? 'glass-nav'
-            : 'bg-white/75 backdrop-blur-md border border-black/10 shadow-xs'
-            }`}
+          className={`pointer-events-auto flex items-center justify-between transition-all duration-300 rounded-2xl px-3.5 sm:px-4.5 py-2.5 ${
+            scrolled || !isHome
+              ? 'glass-nav'
+              : 'bg-[#101016]/65 backdrop-blur-md border border-white/10 shadow-lg shadow-black/40'
+          }`}
         >
           <button
             type="button"
             onClick={() => handleLinkClick('hero')}
-            className="cursor-pointer group flex items-center gap-2.5 text-sm font-bold tracking-tight text-[#18181b]"
+            className="cursor-pointer group flex items-center gap-2.5 text-sm font-bold tracking-tight text-zinc-100"
           >
             <BrandMark />
-            <span className="tracking-tight text-[#18181b] group-hover:text-[#1d4ed8] transition-colors">
-              Sandeep Gond
+            <span className="tracking-tight text-zinc-100 group-hover:text-blue-400 transition-colors">
+              {portfolioData.personal.shortName} Gond
             </span>
           </button>
 
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((link) => {
-              const isActive = !isDetailPage && activeNav === link.to;
-              if (isDetailPage) {
+            {navSections.map((section) => {
+              const isActive = isHome && activeNav === section.id;
+              const isDetailHighlighted = isDetail && section.id === 'projects';
+
+              if (!isHome) {
                 return (
                   <button
-                    key={link.to}
+                    key={section.id}
                     type="button"
-                    onClick={() => handleLinkClick(link.to)}
-                    className={`cursor-pointer px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${link.to === 'projects'
-                      ? 'bg-[#18181b] text-white'
-                      : 'text-[#3f3f46] hover:text-[#18181b] hover:bg-[#eef7df]'
-                      }`}
+                    onClick={() => handleLinkClick(section.id)}
+                    className={`cursor-pointer px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${
+                      isDetailHighlighted
+                        ? 'bg-white/12 text-white border border-white/10'
+                        : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]'
+                    }`}
                   >
-                    {link.name}
+                    {section.label}
                   </button>
                 );
               }
+
               return (
                 <Link
-                  key={link.to}
-                  to={link.to}
+                  key={section.id}
+                  to={section.id}
                   smooth={true}
                   duration={500}
                   spy={true}
                   offset={-85}
-                  onSetActive={() => setActiveNav(link.to)}
-                  onClick={() => setActiveNav(link.to)}
-                  className={`relative isolate cursor-pointer px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${isActive ? 'text-white' : 'text-[#3f3f46] hover:text-[#18181b]'
-                    }`}
+                  onSetActive={() => setActiveNav(section.id)}
+                  onClick={() => setActiveNav(section.id)}
+                  className={`relative isolate cursor-pointer px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
+                  }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#18181b] z-0"
+                      className="absolute inset-0 rounded-xl bg-white/12 border border-white/12 z-0"
                     />
                   )}
-                  <span className="relative z-10">{link.name}</span>
+                  <span className="relative z-10">{section.label}</span>
                 </Link>
               );
             })}
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={portfolioData.personal.resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[#18181b] text-white hover:bg-[#1d4ed8] transition-colors shadow-xs"
+            <button
+              type="button"
+              onClick={handleProfileClick}
+              aria-current={isProfile ? 'page' : undefined}
+              className={`hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border ${
+                isProfile
+                  ? 'bg-blue-500 text-white border-blue-400/50 shadow-md shadow-blue-500/25'
+                  : 'bg-zinc-100 text-zinc-950 border-white/20 hover:bg-blue-500 hover:text-white hover:border-blue-400/50'
+              }`}
             >
-              <span>Resume</span>
-              <FiArrowUpRight size={14} />
-            </a>
+              <FiUser size={15} />
+              <span>Profile</span>
+            </button>
 
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={isOpen}
-              className="md:hidden p-2 rounded-xl bg-[#eef7df] border border-black/10 text-[#18181b] hover:bg-[#dcefc4] transition-colors cursor-pointer"
+              className="md:hidden p-2 rounded-xl bg-white/[0.06] border border-white/10 text-zinc-100 hover:bg-white/12 transition-colors cursor-pointer"
             >
               {isOpen ? <FiX size={18} /> : <FiMenu size={18} />}
             </button>
@@ -180,34 +196,39 @@ const Navbar = ({ isDetailPage = false, onNavigateHome }) => {
               transition={{ duration: 0.18 }}
               className="pointer-events-auto md:hidden mt-2 glass-nav rounded-2xl p-3 space-y-1"
             >
-              {NAV_LINKS.map((link) => (
+              {navSections.map((section) => (
                 <button
-                  key={link.to}
+                  key={section.id}
                   type="button"
                   onClick={() => {
-                    handleLinkClick(link.to);
-                    if (!isDetailPage) {
-                      scroller.scrollTo(link.to, { smooth: true, duration: 500, offset: -80 });
+                    handleLinkClick(section.id);
+                    if (isHome) {
+                      scroller.scrollTo(section.id, { smooth: true, duration: 500, offset: -80 });
                     }
                   }}
-                  className={`cursor-pointer w-full text-left block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${!isDetailPage && activeNav === link.to
-                    ? 'bg-[#18181b] text-white'
-                    : 'text-[#3f3f46] hover:text-[#18181b] hover:bg-[#eef7df]'
-                    }`}
+                  className={`cursor-pointer w-full text-left block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isHome && activeNav === section.id
+                      ? 'bg-white/12 text-white'
+                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06]'
+                  }`}
                 >
-                  {link.name}
+                  {section.label}
                 </button>
               ))}
-              <a
-                href={portfolioData.personal.resumeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#18181b] text-white mt-2"
+              <button
+                type="button"
+                onClick={handleProfileClick}
+                className={`cursor-pointer w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold mt-2 transition-colors ${
+                  isProfile
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-zinc-100 text-zinc-950 hover:bg-blue-500 hover:text-white'
+                }`}
               >
-                <span>Download Resume</span>
-                <FiArrowUpRight size={15} />
-              </a>
+                <span className="inline-flex items-center gap-2">
+                  <FiUser size={15} />
+                  <span>Profile &amp; Timeline</span>
+                </span>
+              </button>
             </motion.div>
           )}
         </AnimatePresence>

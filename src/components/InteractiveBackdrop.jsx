@@ -5,9 +5,9 @@ const InteractiveBackdrop = () => {
   const canvasRef = useRef(null);
   const { scrollYProgress } = useScroll();
 
-  const glowTopY = useTransform(scrollYProgress, [0, 1], ['-6%', '34%']);
+  const glowTopY = useTransform(scrollYProgress, [0, 1], ['-8%', '32%']);
   const glowTopX = useTransform(scrollYProgress, [0, 0.5, 1], ['22%', '68%', '30%']);
-  const glowBottomY = useTransform(scrollYProgress, [0, 1], ['64%', '16%']);
+  const glowBottomY = useTransform(scrollYProgress, [0, 1], ['62%', '14%']);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -27,7 +27,7 @@ const InteractiveBackdrop = () => {
     let nodes = [];
 
     const initNodes = () => {
-      const count = width < 768 ? 28 : 58;
+      const count = width < 768 ? 26 : 54;
       nodes = Array.from({ length: count }, () => {
         const layer = Math.random() > 0.35 ? 1 : 0.45;
         const hx = Math.random() * width;
@@ -37,9 +37,9 @@ const InteractiveBackdrop = () => {
           hy,
           x: width * 0.5 + (Math.random() - 0.5) * width * 1.1,
           y: height * 0.5 + (Math.random() - 0.5) * height * 1.1,
-          vx: (Math.random() - 0.5) * 0.38,
-          vy: (Math.random() - 0.5) * 0.38,
-          r: (Math.random() * 1.4 + 1.0) * (layer === 1 ? 1.1 : 0.85),
+          vx: (Math.random() - 0.5) * 0.36,
+          vy: (Math.random() - 0.5) * 0.36,
+          r: (Math.random() * 1.3 + 0.9) * (layer === 1 ? 1.1 : 0.85),
           layer,
         };
       });
@@ -67,7 +67,7 @@ const InteractiveBackdrop = () => {
         const n = nodes[i];
 
         if (!reducedMotion) {
-          n.hx += (Math.random() - 0.5) * 0.24;
+          n.hx += (Math.random() - 0.5) * 0.22;
           n.hy += -clampedVel * 0.14 * n.layer;
 
           if (n.hx < -10) n.hx = width + 10;
@@ -102,7 +102,7 @@ const InteractiveBackdrop = () => {
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(n.x, n.y + clampedVel * 0.55 * n.layer);
-          ctx.strokeStyle = `rgba(21, 128, 61, ${0.18 * n.layer})`;
+          ctx.strokeStyle = `rgba(96, 165, 250, ${0.24 * n.layer})`;
           ctx.lineWidth = n.r * 0.85;
           ctx.stroke();
         }
@@ -110,17 +110,17 @@ const InteractiveBackdrop = () => {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fillStyle =
-          n.layer === 1 ? 'rgba(21, 128, 61, 0.25)' : 'rgba(63, 63, 70, 0.20)';
+          n.layer === 1 ? 'rgba(96, 165, 250, 0.34)' : 'rgba(34, 211, 238, 0.18)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j += 1) {
           const m = nodes[j];
           const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < 125) {
+          if (dist < 130) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(63, 63, 70, ${(1 - dist / 125) * 0.13})`;
+            ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 130) * 0.11})`;
             ctx.lineWidth = 0.7;
             ctx.stroke();
           }
@@ -128,11 +128,11 @@ const InteractiveBackdrop = () => {
 
         if (pointer.active) {
           const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
-          if (pDist < 170) {
+          if (pDist < 175) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(21, 128, 61, ${(1 - pDist / 170) * 0.28})`;
+            ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - pDist / 175) * 0.34})`;
             ctx.lineWidth = 0.85;
             ctx.stroke();
           }
@@ -178,15 +178,20 @@ const InteractiveBackdrop = () => {
   }, []);
 
   return (
-    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#09090b]">
+      {/* Subtle architectural grid overlay */}
+      <div className="absolute inset-0 subtle-grid-bg opacity-45 [mask-image:radial-gradient(ellipse_at_50%_30%,black_30%,transparent_80%)]" />
+
+      {/* Atmospheric ambient glows */}
       <motion.div
         style={{ top: glowTopY, left: glowTopX }}
-        className="absolute w-[620px] h-[620px] -translate-x-1/2 rounded-full bg-white/50 blur-[140px]"
+        className="absolute w-[620px] h-[620px] -translate-x-1/2 rounded-full bg-blue-600/12 blur-[150px]"
       />
       <motion.div
-        style={{ top: glowBottomY, right: '8%' }}
-        className="absolute w-[480px] h-[480px] rounded-full bg-emerald-200/40 blur-[140px]"
+        style={{ top: glowBottomY, right: '6%' }}
+        className="absolute w-[480px] h-[480px] rounded-full bg-cyan-500/10 blur-[150px]"
       />
+      <div className="absolute bottom-[-140px] left-[8%] w-[420px] h-[420px] rounded-full bg-emerald-500/8 blur-[150px]" />
 
       <canvas ref={canvasRef} className="absolute inset-0" />
     </div>

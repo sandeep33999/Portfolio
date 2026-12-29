@@ -1,38 +1,53 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig } from 'framer-motion';
-import { scroller } from 'react-scroll';
-import InteractiveBackdrop from './components/InteractiveBackdrop';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
+import { FiChevronRight } from 'react-icons/fi';
+import Sidebar from './components/Sidebar';
 import ProjectDetail from './components/ProjectDetail';
+import Profile from './components/Profile';
+import Categories from './components/Categories';
+import Tags from './components/Tags';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { portfolioData } from './data/portfolioData';
+import { getEnabledHomeSections } from './data/sections';
+import { useTheme } from './hooks/useTheme';
 
-const parseProjectIdFromHash = () => {
-  const hash = window.location.hash;
+const parseRouteFromHash = () => {
+  const hash = window.location.hash || '';
   if (hash.startsWith('#/project/')) {
-    return hash.replace('#/project/', '').trim();
+    return { view: 'project', projectId: hash.replace('#/project/', '').trim() };
   }
-  return null;
+  if (hash === '#/profile' || hash.startsWith('#/profile/')) {
+    return { view: 'profile', projectId: null };
+  }
+  if (hash === '#/categories' || hash.startsWith('#/categories/')) {
+    return { view: 'categories', projectId: null };
+  }
+  if (hash === '#/tags' || hash.startsWith('#/tags/')) {
+    return { view: 'tags', projectId: null };
+  }
+  if (hash === '#/contact' || hash.startsWith('#/contact/')) {
+    return { view: 'contact', projectId: null };
+  }
+  return { view: 'home', projectId: null };
 };
 
 function App() {
-  const [selectedProjectId, setSelectedProjectId] = useState(() => parseProjectIdFromHash());
+  const [route, setRoute] = useState(() => parseRouteFromHash());
+  const homeSections = useMemo(() => getEnabledHomeSections(), []);
+  const { mode: themeMode, setMode: setThemeMode, cycleMode: cycleTheme } = useTheme();
 
   useEffect(() => {
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-    if (!parseProjectIdFromHash()) {
+    if (parseRouteFromHash().view === 'home') {
       window.scrollTo(0, 0);
     }
 
     const handleRouteSync = () => {
-      setSelectedProjectId(parseProjectIdFromHash());
+      setRoute(parseRouteFromHash());
       window.scrollTo(0, 0);
     };
 
@@ -44,85 +59,193 @@ function App() {
     };
   }, []);
 
-  const selectedProject = selectedProjectId
-    ? portfolioData.projects.find((p) => p.id === selectedProjectId) || null
-    : null;
+  const selectedProject =
+    route.view === 'project' && route.projectId
+      ? portfolioData.projects.find((p) => p.id === route.projectId) || null
+      : null;
+
+  const activeView = selectedProject
+    ? 'project'
+    : ['profile', 'categories', 'tags', 'contact'].includes(route.view)
+      ? route.view
+      : 'home';
+
+  const runTransition = (updateFn, afterFn) => {
+    if (document.startViewTransition) {
+      const transition = document.startViewTransition(updateFn);
+      if (afterFn) transition.finished.finally(afterFn);
+    } else {
+      updateFn();
+      if (afterFn) afterFn();
+    }
+  };
+
+  const navigateTo = (target) => {
+    if (target === 'home') {
+      runTransition(
+        () => {
+          flushSync(() => {
+            window.history.pushState(null, '', window.location.pathname + window.location.search);
+            setRoute({ view: 'home', projectId: null });
+          });
+        },
+        () => window.scrollTo({ top: 0, behavior: 'smooth' })
+      );
+      return;
+    }
+
+    const hashMap = {
+      categories: '#/categories',
+      tags: '#/tags',
+      profile: '#/profile',
+      contact: '#/contact',
+    };
+
+    const nextHash = hashMap[target];
+    if (!nextHash) return;
+
+    runTransition(
+      () => {
+        flushSync(() => {
+          window.location.hash = nextHash;
+          setRoute({ view: target, projectId: null });
+        });
+      },
+      () => {
+        window.scrollTo(0, 0);
+        const focusId = `${target}-heading`;
+        document.getElementById(focusId)?.focus();
+      }
+    );
+  };
 
   const openProjectPage = (projectId) => {
-    const update = () => {
-      flushSync(() => {
-        window.location.hash = `#/project/${projectId}`;
-        setSelectedProjectId(projectId);
-      });
-    };
-
-    if (document.startViewTransition) {
-      const transition = document.startViewTransition(update);
-      transition.finished.finally(() => {
+    runTransition(
+      () => {
+        flushSync(() => {
+          window.location.hash = `#/project/${projectId}`;
+          setRoute({ view: 'project', projectId });
+        });
+      },
+      () => {
         window.scrollTo(0, 0);
         document.getElementById('detail-heading')?.focus();
-      });
-    } else {
-      update();
-      window.scrollTo(0, 0);
-      document.getElementById('detail-heading')?.focus();
-    }
-  };
-
-  const navigateHome = (targetSection = 'projects') => {
-    const update = () => {
-      flushSync(() => {
-        window.history.pushState(null, '', window.location.pathname + window.location.search);
-        setSelectedProjectId(null);
-      });
-    };
-
-    const afterNav = () => {
-      if (targetSection === 'hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setTimeout(() => {
-          scroller.scrollTo(targetSection, { smooth: true, duration: 400, offset: -80 });
-          if (targetSection === 'projects') {
-            document.getElementById('projects-heading')?.focus();
-          }
-        }, 40);
       }
-    };
-
-    if (document.startViewTransition) {
-      const transition = document.startViewTransition(update);
-      transition.finished.finally(afterNav);
-    } else {
-      update();
-      afterNav();
-    }
+    );
   };
+
+  const breadcrumbMap = {
+    home: [{ label: 'Home' }],
+    categories: [{ label: 'Home', target: 'home' }, { label: 'Categories' }],
+    tags: [{ label: 'Home', target: 'home' }, { label: 'Tags' }],
+    profile: [{ label: 'Home', target: 'home' }, { label: 'Profile' }],
+    contact: [{ label: 'Home', target: 'home' }, { label: 'Contact' }],
+    project: [
+      { label: 'Home', target: 'home' },
+      { label: 'Categories', target: 'categories' },
+      {
+        label:
+          selectedProject && selectedProject.title.length > 42
+            ? `${selectedProject.title.slice(0, 42)}…`
+            : selectedProject?.title || 'Project',
+      },
+    ],
+  };
+
+  const breadcrumbs = breadcrumbMap[activeView] || breadcrumbMap.home;
+  const mobilePageTitle =
+    activeView === 'home'
+      ? 'Home'
+      : activeView === 'project'
+        ? 'Project'
+        : breadcrumbs[breadcrumbs.length - 1]?.label || 'Home';
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-[var(--color-bg)] min-h-screen text-[var(--color-text-main)] font-sans selection:bg-blue-100 selection:text-blue-900 relative">
-        <InteractiveBackdrop />
-        <Navbar isDetailPage={Boolean(selectedProject)} onNavigateHome={navigateHome} />
+      <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text-main)] font-sans selection:bg-blue-500/20 selection:text-[var(--color-accent)]">
+        {/* Desktop Fixed Left Sidebar + Mobile Top Bar with Three-Dots Drawer */}
+        <Sidebar
+          activeView={activeView}
+          onNavigate={navigateTo}
+          themeMode={themeMode}
+          onCycleTheme={cycleTheme}
+          onSetTheme={setThemeMode}
+          pageTitle={mobilePageTitle}
+        />
 
-        {selectedProject ? (
-          <main className="relative z-10 min-h-[82vh] w-full min-w-0 overflow-x-clip">
-            <ProjectDetail
-              project={selectedProject}
-              onBack={() => navigateHome('projects')}
-              onSelectProject={openProjectPage}
-            />
-          </main>
-        ) : (
-          <main className="flex flex-col relative z-10 w-full min-w-0 overflow-x-clip">
-            <Hero />
-            <Skills />
-            <Projects onSelectProject={openProjectPage} />
-            <Contact />
-          </main>
-        )}
+        {/* Main Content Column */}
+        <div className="lg:pl-[264px] min-h-screen flex flex-col">
+          <div className="w-full max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 lg:pt-8 flex-1 flex flex-col">
+            {/* Editorial Breadcrumb Row (matching reference layout) */}
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center flex-wrap gap-1.5 text-[13px] mb-6 pb-3.5 border-b border-[var(--color-border)]"
+            >
+              {breadcrumbs.map((crumb, idx) => {
+                const isLast = idx === breadcrumbs.length - 1;
+                return (
+                  <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5 min-w-0">
+                    {idx > 0 && (
+                      <FiChevronRight size={13} className="text-[var(--color-text-dim)] shrink-0" />
+                    )}
+                    {crumb.target && !isLast ? (
+                      <button
+                        type="button"
+                        onClick={() => navigateTo(crumb.target)}
+                        className="font-medium text-[var(--color-accent)] hover:underline cursor-pointer"
+                      >
+                        {crumb.label}
+                      </button>
+                    ) : (
+                      <span
+                        className={`truncate ${
+                          isLast
+                            ? 'text-[var(--color-text-muted)] font-medium'
+                            : 'text-[var(--color-text-main)]'
+                        }`}
+                      >
+                        {crumb.label}
+                      </span>
+                    )}
+                  </span>
+                );
+              })}
+            </nav>
 
-        <Footer isDetailPage={Boolean(selectedProject)} onNavigateHome={navigateHome} />
+            {/* Active Route View */}
+            <main className="flex-1 w-full min-w-0">
+              {activeView === 'project' && selectedProject ? (
+                <ProjectDetail
+                  project={selectedProject}
+                  onBack={() => navigateTo('home')}
+                  onSelectProject={openProjectPage}
+                />
+              ) : activeView === 'profile' ? (
+                <Profile onSelectProject={openProjectPage} />
+              ) : activeView === 'categories' ? (
+                <Categories onSelectProject={openProjectPage} />
+              ) : activeView === 'tags' ? (
+                <Tags onSelectProject={openProjectPage} />
+              ) : activeView === 'contact' ? (
+                <Contact standalone={true} />
+              ) : (
+                <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+                  {homeSections.map((section) => {
+                    const SectionComponent = section.Component;
+                    return (
+                      <SectionComponent
+                        key={section.id}
+                        onSelectProject={openProjectPage}
+                      />
+                    );
+                  })}
+                </Suspense>
+              )}
+            </main>
+
+            <Footer />
+          </div>
+        </div>
       </div>
     </MotionConfig>
   );

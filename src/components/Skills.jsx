@@ -19,30 +19,67 @@ import {
   SiJupyter,
   SiGooglecolab,
   SiLinux,
+  SiLatex,
+  SiMarkdown,
+  SiScala,
+  SiDotnet,
+  SiAnaconda,
+  SiApachespark,
+  SiApachehadoop,
+  SiNvidia,
+  SiFastapi,
+  SiFlask,
+  SiJsonwebtokens,
+  SiOpencv,
+  SiApache,
+  SiMongodb,
+  SiPytorch,
+  SiScipy,
 } from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
-import { FaWindows } from 'react-icons/fa6';
+import { VscVscode, VscTerminalPowershell } from 'react-icons/vsc';
+import { FaWindows, FaAws, FaDatabase } from 'react-icons/fa6';
+import { DiMsqlServer } from 'react-icons/di';
 import { portfolioData } from '../data/portfolioData';
 
 const SKILL_ICONS = {
   C: SiC,
   'C++': SiCplusplus,
   Python: SiPython,
+  Scala: SiScala,
   MySQL: SiMysql,
+  'Microsoft SQL Server': DiMsqlServer,
+  MongoDB: SiMongodb,
+  'Amazon DynamoDB': FaDatabase,
   NumPy: SiNumpy,
   Pandas: SiPandas,
+  SciPy: SiScipy,
   'scikit-learn': SiScikitlearn,
+  PyTorch: SiPytorch,
   TensorFlow: SiTensorflow,
   Keras: SiKeras,
+  OpenCV: SiOpencv,
+  CUDA: SiNvidia,
+  'Apache Spark': SiApachespark,
+  'Apache Hadoop': SiApachehadoop,
   Qiskit: SiQiskit,
   HTML: SiHtml5,
   CSS: SiCss,
   JavaScript: SiJavascript,
+  '.NET': SiDotnet,
+  PowerShell: VscTerminalPowershell,
+  FastAPI: SiFastapi,
+  Flask: SiFlask,
+  JWT: SiJsonwebtokens,
+  AWS: FaAws,
+  Apache: SiApache,
+  Anaconda: SiAnaconda,
   Git: SiGit,
   GitHub: SiGithub,
   'VS Code': VscVscode,
   'Jupyter Notebook': SiJupyter,
   'Google Colab': SiGooglecolab,
+  LaTeX: SiLatex,
+  Markdown: SiMarkdown,
   'GNU/Linux': SiLinux,
   Windows: FaWindows,
 };
@@ -53,15 +90,15 @@ const MarqueeRow = ({ items, reverse = false }) => {
   const repeated = [...items, ...items];
   return (
     <div className="w-full max-w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-      <div className={`gap-3 py-1.5 ${reverse ? 'animate-marquee-right' : 'animate-marquee-left'}`}>
+      <div className={`gap-2.5 py-1 ${reverse ? 'animate-marquee-right' : 'animate-marquee-left'}`}>
         {repeated.map((skill, i) => {
           const Icon = SKILL_ICONS[skill];
           return (
             <div
               key={`${skill}-${i}`}
-              className="flex-none inline-flex items-center gap-2 px-4 py-2 rounded-xl panel-surface text-sm font-medium text-[#3f3f46] hover:text-[#1d4ed8] hover:border-[#1d4ed8]/40 transition-colors"
+              className="flex-none inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl panel-surface text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
             >
-              {Icon && <Icon size={15} className="text-[#1d4ed8] shrink-0" />}
+              {Icon && <Icon size={14} className="text-[var(--color-accent)] shrink-0" />}
               <span>{skill}</span>
             </div>
           );
@@ -85,48 +122,47 @@ const SkillGroupCard = ({ group, index, className = '' }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, delay: index * 0.05 }}
-      whileHover={{ y: -4 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.35, delay: index * 0.04 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
-      className={`relative overflow-hidden panel-surface rounded-2xl p-6 hover:border-[#1d4ed8]/40 transition-colors duration-300 ${className}`}
+      className={`relative overflow-hidden panel-surface panel-surface-interactive rounded-2xl p-5 ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity: spotlight.active ? 1 : 0,
-          background: `radial-gradient(320px circle at ${spotlight.x}px ${spotlight.y}px, rgba(29, 78, 216, 0.06), transparent 70%)`,
+          background: `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, var(--color-accent-soft), transparent 70%)`,
         }}
       />
 
       <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2 mb-5">
-          <h3 className="text-lg font-bold text-[#18181b]">{group.title}</h3>
-          <span className="text-xs font-medium text-[#71717a]">{group.skills.length}</span>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <h3 className="text-[15.5px] font-bold text-[var(--color-text-main)]">{group.title}</h3>
+          <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]">
+            {group.skills.length}
+          </span>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-1.5">
           {group.skills.map((skill) => {
             const Icon = SKILL_ICONS[skill];
             return (
-              <motion.div
+              <div
                 key={skill}
-                whileHover={{ y: -2, scale: 1.04 }}
-                transition={{ type: 'spring', stiffness: 440, damping: 20 }}
-                className="group/chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#eef7df]/75 hover:bg-white border border-black/10 hover:border-[#1d4ed8]/45 text-sm font-medium text-[#18181b] hover:text-[#1d4ed8] transition-colors cursor-default"
+                className="group/chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[13px] font-medium text-[var(--color-text-main)] transition-colors cursor-default"
               >
                 {Icon && (
                   <Icon
-                    size={15}
-                    className="text-[#52525b] group-hover/chip:text-[#1d4ed8] group-hover/chip:rotate-6 transition-transform duration-200 shrink-0"
+                    size={13}
+                    className="text-[var(--color-text-muted)] group-hover/chip:text-[var(--color-accent)] transition-colors shrink-0"
                   />
                 )}
                 <span>{skill}</span>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -142,47 +178,43 @@ const Skills = () => {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const gridY = useTransform(scrollYProgress, [0, 1], [16, -12]);
+  const gridY = useTransform(scrollYProgress, [0, 1], [10, -8]);
 
-  const firstHalf = ALL_SKILLS.slice(0, 10);
-  const secondHalf = ALL_SKILLS.slice(10);
+  const midpoint = Math.ceil(ALL_SKILLS.length / 2);
+  const firstHalf = ALL_SKILLS.slice(0, midpoint);
+  const secondHalf = ALL_SKILLS.slice(midpoint);
 
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="py-10 sm:py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full min-w-0 overflow-hidden relative z-10"
+      className="py-10 w-full min-w-0 overflow-hidden border-t border-[var(--color-border)]"
     >
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.35 }}
         className="w-full min-w-0"
       >
-        <div className="mb-8">
-          <h2 className="text-[clamp(1.85rem,3vw,2.35rem)] font-bold text-[#18181b] leading-tight">
+        <div className="mb-6">
+          <h2 className="text-[clamp(1.6rem,2.6vw,2rem)] font-bold text-[var(--color-text-main)] leading-tight">
             Technical Stack
           </h2>
+          {/* <p className="text-[var(--color-text-muted)] text-sm sm:text-base mt-1.5">
+            Tools and frameworks across machine learning, data analysis, and quantum cryptography.
+          </p> */}
         </div>
 
-        <div className="marquee-wrapper w-full min-w-0 overflow-hidden space-y-2 mb-9">
+        <div className="marquee-wrapper w-full min-w-0 overflow-hidden space-y-2 mb-6">
           <MarqueeRow items={firstHalf} />
           <MarqueeRow items={secondHalf} reverse />
         </div>
 
-        <motion.div style={{ y: gridY }} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-          {skillGroups.map((group, index) => {
-            const spanClass =
-              index < 2
-                ? 'lg:col-span-3'
-                : index === 4
-                  ? 'md:col-span-2 lg:col-span-2'
-                  : 'lg:col-span-2';
-            return (
-              <SkillGroupCard key={group.id} group={group} index={index} className={spanClass} />
-            );
-          })}
+        <motion.div style={{ y: gridY }} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {skillGroups.map((group, index) => (
+            <SkillGroupCard key={group.id} group={group} index={index} />
+          ))}
         </motion.div>
       </motion.div>
     </section>
