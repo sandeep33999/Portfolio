@@ -1,12 +1,20 @@
 import { lazy } from 'react';
+import HomeIntro from '../components/HomeIntro';
 import Contact from '../components/Contact';
 
 /**
  * Central, extensible section registry for the home page.
- * Home starts directly at Technical Stack (Hero portrait is kept in the Sidebar & Profile).
- * To add a new home section in the future, create its component and append an entry here.
+ * Spacious editorial flow: Intro -> Selected Work -> Technical Stack -> Contact.
  */
 export const HOME_SECTIONS = [
+  {
+    id: 'intro',
+    label: 'Intro',
+    navVisible: false,
+    order: 0,
+    enabled: true,
+    Component: HomeIntro,
+  },
   {
     id: 'projects',
     label: 'Projects',
@@ -34,7 +42,7 @@ export const HOME_SECTIONS = [
 ];
 
 /**
- * Top-level sidebar navigation items — matching the clean editorial sidebar pattern.
+ * Top-level sidebar navigation items — matching the user's attached sidebar design.
  */
 export const SIDEBAR_NAV_ITEMS = [
   { id: 'home', label: 'HOME', icon: 'home' },

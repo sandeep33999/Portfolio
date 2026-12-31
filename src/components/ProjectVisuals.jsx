@@ -1,178 +1,284 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 /* ============================================================================
-   1. EARTHQUAKE DETECTOR — Live Seismic Shockwave, Shaking Structure & Blynk
+   1. EARTHQUAKE DETECTOR — Realistic Triaxial Seismograph & CoAP IoT Monitor
    ============================================================================ */
+const SEISMIC_PRESETS = [
+  { id: 'ambient', label: 'Ambient', pga: 0.04, pAmp: 0.02, sAmp: 0.03, triggered: false, coapBytes: 42, status: 'IDLE · CON HEARTBEAT' },
+  { id: 'minor', label: 'Minor', pga: 0.18, pAmp: 0.08, sAmp: 0.18, triggered: false, coapBytes: 58, status: 'OBSERVE · ADVISORY' },
+  { id: 'moderate', label: 'Moderate', pga: 0.38, pAmp: 0.16, sAmp: 0.38, triggered: true, coapBytes: 64, status: 'ALERT · THRESHOLD EXCEEDED' },
+  { id: 'strong', label: 'Strong', pga: 0.72, pAmp: 0.28, sAmp: 0.72, triggered: true, coapBytes: 68, status: 'CRITICAL · BLYNK PUSH SENT' },
+];
+
+const TELEMETRY_NODES = [
+  { id: 'sensor', title: 'Accelerometer', sub: 'MEMS Triaxial X / Y / Z', meta: '100 Hz · ±2g' },
+  { id: 'mcu', title: 'NodeMCU', sub: 'ESP8266 Edge Filter', meta: 'Threshold 0.25g' },
+  { id: 'coap', title: 'CoAP Transport', sub: 'UDP Port 5683 Payload', meta: 'Compact CON/NON' },
+  { id: 'blynk', title: 'Blynk IoT App', sub: 'Mobile Telemetry Alert', meta: 'Real-time Event' },
+];
+
 const EarthquakeVisual = ({ isHovered }) => {
-  const [manualTrigger, setManualTrigger] = useState(false);
-  const isShaking = isHovered || manualTrigger;
+  const [presetId, setPresetId] = useState('moderate');
+  const canvasRef = useRef(null);
+  const preset = SEISMIC_PRESETS.find((p) => p.id === presetId) || SEISMIC_PRESETS[2];
+  const isAlert = preset.triggered || isHovered && preset.id === 'minor';
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let rafId = null;
+    let phase = 0;
+
+    const sampleWave = (t, ampP, ampS, seed) => {
+      // Realistic repeating 10s seismic window: baseline noise -> P-wave -> S-wave -> coda decay
+      const u = ((t % 10) + 10) % 10;
+      const noise =
+        0.012 * Math.sin(u * 29 + seed) +
+        0.008 * Math.cos(u * 53 + seed * 1.7) +
+        0.005 * Math.sin(u * 87 + seed * 0.6);
+
+      // P-wave onset around u = 2.6s (higher frequency, smaller amplitude)
+      const pDt = u - 2.6;
+      const pEnv = pDt > 0 ? Math.exp(-pDt * 1.8) * Math.min(1, pDt / 0.18) : 0;
+      const pWave = ampP * pEnv * Math.sin(pDt * 34 + seed);
+
+      // S-wave arrival around u = 4.0s (lower frequency, dominant shear amplitude)
+      const sDt = u - 4.0;
+      const sEnv = sDt > 0 ? Math.exp(-sDt * 0.72) * Math.min(1, sDt / 0.22) : 0;
+      const sWave =
+        ampS * sEnv * (0.72 * Math.sin(sDt * 19 + seed * 0.8) + 0.28 * Math.sin(sDt * 31 + seed));
+
+      return noise + pWave + sWave;
+    };
+
+    const draw = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(150, Math.round(rect.height));
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Background
+      ctx.fillStyle = '#090b0f';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 44;
+      const padR = 14;
+      const padT = 18;
+      const padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxG = 0.85;
+
+      // Subtle calibration grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 10; i += 1) {
+        const x = padL + (plotW * i) / 10;
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, padT + plotH);
+        ctx.stroke();
+      }
+      for (let j = 0; j <= 4; j += 1) {
+        const y = padT + (plotH * j) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+      }
+
+      // Y-axis ticks (g)
+      ctx.fillStyle = '#7c808f';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ['+0.8g', '+0.4g', '0.0g', '-0.4g', '-0.8g'].forEach((lbl, idx) => {
+        ctx.fillText(lbl, padL - 7, padT + (plotH * idx) / 4 + 3);
+      });
+
+      // X-axis time ticks
+      ctx.textAlign = 'center';
+      ['-10s', '-8s', '-6s', '-4s', '-2s', '0s'].forEach((lbl, idx) => {
+        const x = padL + (plotW * idx) / 5;
+        ctx.fillText(lbl, x, h - 8);
+      });
+
+      // Alert threshold lines (±0.25g)
+      const thOffset = (0.25 / maxG) * (plotH / 2);
+      const midY = padT + plotH / 2;
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = isAlert ? 'rgba(248,113,113,0.72)' : 'rgba(248,113,113,0.34)';
+      ctx.lineWidth = 1.1;
+      [midY - thOffset, midY + thOffset].forEach((y) => {
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      ctx.fillStyle = isAlert ? '#f87171' : 'rgba(248,113,113,0.65)';
+      ctx.textAlign = 'left';
+      ctx.fillText('TRIGGER 0.25g', padL + 6, midY - thOffset - 5);
+
+      // Draw 3 triaxial channels (Z subtle, Y silver, X crisp highlight)
+      const channels = [
+        { seed: 2.1, scale: 0.45, color: 'rgba(148,163,184,0.38)', lw: 1.1 },
+        { seed: 4.4, scale: 0.68, color: 'rgba(212,212,216,0.58)', lw: 1.25 },
+        { seed: 0.0, scale: 1.0, color: isAlert ? '#fb7185' : '#e4e4e7', lw: 1.8 },
+      ];
+
+      channels.forEach((ch) => {
+        ctx.beginPath();
+        ctx.strokeStyle = ch.color;
+        ctx.lineWidth = ch.lw;
+        const steps = 260;
+        for (let s = 0; s <= steps; s += 1) {
+          const frac = s / steps;
+          const x = padL + frac * plotW;
+          const t = frac * 10 + phase;
+          const val = sampleWave(t, preset.pAmp * ch.scale, preset.sAmp * ch.scale, ch.seed);
+          const y = midY - Math.max(-maxG, Math.min(maxG, val)) * (plotH / (2 * maxG));
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      // Phase onset annotations (fixed reference markers inside the scrolling frame)
+      const pX = padL + ((((2.6 - phase) % 10) + 10) % 10) / 10 * plotW;
+      const sX = padL + ((((4.0 - phase) % 10) + 10) % 10) / 10 * plotW;
+      if (preset.sAmp >= 0.15) {
+        [
+          { x: pX, label: 'P-WAVE', color: '#94a3b8' },
+          { x: sX, label: 'S-WAVE', color: isAlert ? '#fb7185' : '#d4d4d8' },
+        ].forEach((mark) => {
+          if (mark.x > padL + 18 && mark.x < padL + plotW - 22) {
+            ctx.fillStyle = mark.color;
+            ctx.textAlign = 'center';
+            ctx.fillText(mark.label, mark.x, padT + 10);
+          }
+        });
+      }
+
+      if (!prefersReduced) {
+        phase += 0.018;
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    // Start showing wave burst clearly in initial static frame (phase = 0 puts P at 2.6s, S at 4.0s)
+    draw();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [preset, isAlert]);
 
   return (
-    <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-[#0e0f17] relative overflow-hidden">
-      <div className="flex items-center justify-between gap-2 relative z-10">
-        <div className="flex items-center gap-2">
+    <div className="w-full h-full p-5 sm:p-7 flex flex-col justify-between gap-5 bg-[#090b0f] text-zinc-100">
+      {/* Top Instrument Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <span
-            className={`h-2.5 w-2.5 rounded-full transition-colors duration-200 ${
-              isShaking
-                ? 'bg-rose-500 shadow-[0_0_12px_rgba(244,63,94,0.85)]'
-                : 'bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.65)]'
+            className={`h-2.5 w-2.5 rounded-full shrink-0 ${
+              isAlert
+                ? 'bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.8)]'
+                : 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]'
             }`}
           />
-          <span className="font-mono text-xs uppercase tracking-wider font-semibold text-zinc-200">
-            {isShaking ? 'ALERT · TREMOR DETECTED' : 'NODEMCU · MONITORING'}
+          <div className="min-w-0">
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] font-semibold text-zinc-100 truncate">
+              {preset.status}
+            </p>
+            <p className="font-mono text-[0.7rem] text-zinc-400">
+              Triaxial MEMS Accelerometer · PGA {preset.pga.toFixed(2)}g · CoAP {preset.coapBytes}B UDP
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Seismic intensity profile">
+          {SEISMIC_PRESETS.map((p) => {
+            const active = p.id === presetId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPresetId(p.id)}
+                className={`font-mono text-[0.74rem] px-3 py-1.5 rounded-lg border cursor-pointer transition-colors ${
+                  active
+                    ? p.triggered
+                      ? 'bg-rose-500/20 text-rose-200 border-rose-400/50'
+                      : 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                    : 'bg-white/[0.04] text-zinc-300 border-white/12 hover:bg-white/[0.09]'
+                }`}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Live Calibrated Triaxial Seismograph Canvas */}
+      <div className="w-full rounded-xl border border-white/10 bg-[#07080c] overflow-hidden">
+        <div className="px-4 py-2 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-[0.7rem] font-mono text-zinc-400">
+          <span>ACCELERATION TIME-SERIES (X / Y / Z AXES)</span>
+          <span className="text-zinc-300">
+            Peak: <strong className={isAlert ? 'text-rose-300' : 'text-zinc-100'}>{preset.pga.toFixed(2)}g</strong> ({(preset.pga * 9.81).toFixed(2)} m/s²)
           </span>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setManualTrigger((v) => !v)}
-          className={`font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition-all font-medium ${
-            isShaking
-              ? 'bg-rose-500/15 text-rose-300 border-rose-400/40'
-              : 'bg-white/[0.06] hover:bg-white/12 text-zinc-100 border-white/15'
-          }`}
-        >
-          {manualTrigger ? 'Reset Sensor' : 'Trigger Quake ⚡'}
-        </button>
+        <canvas
+          ref={canvasRef}
+          aria-label="Real-time triaxial accelerometer seismograph waveform"
+          className="block w-full h-[200px] sm:h-[220px]"
+        />
       </div>
 
-      <div className="my-auto grid grid-cols-1 sm:grid-cols-12 gap-4 items-center py-4 relative z-10">
-        <motion.div
-          animate={
-            isShaking
-              ? {
-                  x: [0, -6, 6, -4, 4, -2, 2, 0],
-                  y: [0, 2, -2, 2, -1, 1, 0],
-                }
-              : { x: 0, y: 0 }
-          }
-          transition={
-            isShaking
-              ? { duration: 0.45, repeat: Infinity, repeatType: 'loop' }
-              : { duration: 0.25 }
-          }
-          className="sm:col-span-7 relative h-52 rounded-xl bg-[#141521] border border-white/10 overflow-hidden flex flex-col items-center justify-end p-4"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-24 opacity-60"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(96,165,250,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(96,165,250,0.22) 1px, transparent 1px)',
-              backgroundSize: '22px 14px',
-              transform: 'perspective(260px) rotateX(55deg)',
-              transformOrigin: 'bottom center',
-            }}
-          />
-
-          {isShaking &&
-            [0, 1, 2].map((wave) => (
-              <motion.span
-                key={wave}
-                initial={{ scale: 0.2, opacity: 0.85 }}
-                animate={{ scale: 3, opacity: 0 }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  delay: wave * 0.48,
-                  ease: 'easeOut',
-                }}
-                className="absolute bottom-8 w-24 h-12 rounded-full border-2 border-rose-500/80 pointer-events-none"
-              />
-            ))}
-
-          <div className="relative z-10 flex items-end gap-5 mb-2">
-            <motion.div
-              animate={
-                isShaking ? { rotate: [0, -3.5, 3.5, -2.5, 2.5, 0] } : { rotate: 0 }
-              }
-              transition={
-                isShaking ? { duration: 0.36, repeat: Infinity } : { duration: 0.3 }
-              }
-              style={{ transformOrigin: 'bottom center' }}
-              className="w-14 h-28 rounded-t-lg bg-zinc-800 border border-white/15 p-2 grid grid-cols-2 gap-1.5 shadow-lg"
+      {/* Realistic 4-Stage Hardware → CoAP → Blynk Pipeline */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {TELEMETRY_NODES.map((node, idx) => {
+          const active = isAlert && (idx === 2 || idx === 3);
+          return (
+            <div
+              key={node.id}
+              className={`rounded-xl p-3.5 border transition-colors ${
+                active
+                  ? 'bg-rose-500/10 border-rose-400/35'
+                  : 'bg-white/[0.03] border-white/10'
+              }`}
             >
-              {Array.from({ length: 8 }).map((_, idx) => (
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span className="font-mono text-[0.68rem] text-zinc-500">0{idx + 1}</span>
                 <span
-                  key={idx}
-                  className={`rounded-[2px] transition-colors duration-200 ${
-                    isShaking && idx % 3 === 0 ? 'bg-amber-400' : 'bg-sky-400/35'
+                  className={`font-mono text-[0.66rem] px-1.5 py-0.5 rounded border ${
+                    active
+                      ? 'text-rose-200 border-rose-400/40 bg-rose-500/15'
+                      : 'text-zinc-400 border-white/10'
                   }`}
-                />
-              ))}
-            </motion.div>
-
-            <div className="w-20 h-14 rounded-lg bg-[#090a10] border border-blue-400/40 p-2 flex flex-col justify-between shadow-lg">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] text-sky-300">ESP8266</span>
-                <motion.span
-                  animate={isShaking ? { opacity: [1, 0.2, 1] } : { opacity: 1 }}
-                  transition={{ duration: 0.3, repeat: isShaking ? Infinity : 0 }}
-                  className={`h-2 w-2 rounded-full ${isShaking ? 'bg-rose-500' : 'bg-emerald-400'}`}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-1">
-                <span className="h-3.5 w-6 rounded-sm bg-zinc-800 border border-white/15" />
-                <span className="font-mono text-[9px] text-zinc-200">
-                  {isShaking ? 'HIGH' : 'IDLE'}
+                >
+                  {active ? 'TX' : 'OK'}
                 </span>
               </div>
+              <p className="text-[0.88rem] font-semibold text-zinc-100 leading-snug">
+                {node.title}
+              </p>
+              <p className="text-[0.74rem] text-zinc-400 leading-snug mt-0.5">{node.sub}</p>
+              <p className="font-mono text-[0.68rem] text-zinc-500 mt-2 pt-2 border-t border-white/[0.07]">
+                {node.meta}
+              </p>
             </div>
-          </div>
-        </motion.div>
-
-        <div className="sm:col-span-5 h-52 rounded-xl bg-[#141521] border border-white/10 p-3 flex flex-col items-center justify-center">
-          <div className="w-full max-w-[160px] h-full rounded-2xl bg-[#090a10] border-2 border-zinc-700 p-2.5 flex flex-col justify-between shadow-xl">
-            <div className="mx-auto w-10 h-1 rounded-full bg-zinc-700" />
-            <div className="my-auto space-y-2">
-              <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
-                <span>Blynk IoT</span>
-                <span>LIVE</span>
-              </div>
-              <AnimatePresence mode="wait">
-                {isShaking ? (
-                  <motion.div
-                    key="alert"
-                    initial={{ opacity: 0, y: -12, scale: 0.92 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 24 }}
-                    className="p-2.5 rounded-lg bg-rose-500/20 border border-rose-400/50 text-left space-y-1"
-                  >
-                    <p className="font-mono text-[10px] font-bold text-rose-300">
-                      ⚠ SEISMIC ALERT
-                    </p>
-                    <p className="text-[11px] leading-tight text-zinc-100">
-                      Threshold exceeded on Sensor #01
-                    </p>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="calm"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="p-2.5 rounded-lg bg-emerald-500/12 border border-emerald-400/35 text-left space-y-1"
-                  >
-                    <p className="font-mono text-[10px] text-emerald-300">● SYSTEM STABLE</p>
-                    <p className="text-[11px] leading-tight text-zinc-300">
-                      Zero abnormal vibration
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-            <div className="mx-auto w-12 h-1 rounded-full bg-zinc-700" />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-t border-white/[0.08] pt-3 relative z-10">
-        <span>Arduino + NodeMCU Wi-Fi</span>
-        <span className={isShaking ? 'text-rose-400 font-semibold' : 'text-emerald-400'}>
-          {isShaking ? 'Buzzer & Push Active' : 'Hover or Click to Test'}
-        </span>
+          );
+        })}
       </div>
     </div>
   );
@@ -187,7 +293,7 @@ const SENTIMENT_PRESETS = [
     tokens: ['pipeline', 'deployed', 'cleanly', 'responsive'],
     verdict: 'Positive',
     conf: '80.4%',
-    pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+    pill: 'bg-emerald-500/15 text-sky-300 border-emerald-400/35',
   },
   {
     text: 'Validation accuracy stayed steady across standard benchmarks.',
@@ -276,7 +382,7 @@ const SentimentVisual = ({ isHovered }) => {
 
       <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-t border-white/[0.08] pt-3">
         <span>1,000+ inputs classified</span>
-        <span className="text-emerald-400 font-medium">NLTK + TF-IDF Live</span>
+        <span className="text-sky-300 font-medium">NLTK + TF-IDF Live</span>
       </div>
     </div>
   );
@@ -299,7 +405,7 @@ const VisionVisual = ({ isHovered }) => {
         <span className="font-mono text-xs uppercase tracking-wider font-semibold text-blue-400">
           CNN + ResNet50 Pipeline
         </span>
-        <span className="font-mono text-xs font-semibold text-emerald-400">98% Test Accuracy</span>
+        <span className="font-mono text-xs font-semibold text-sky-300">98% Test Accuracy</span>
       </div>
 
       <div className="my-auto space-y-4 py-4">
@@ -434,7 +540,7 @@ const StrokeVisual = ({ isHovered }) => {
 
       <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-t border-white/[0.08] pt-3">
         <span>Pandas · scikit-learn · TensorFlow</span>
-        <span className="text-emerald-400 font-medium">Web UI Deployed</span>
+        <span className="text-sky-300 font-medium">Web UI Deployed</span>
       </div>
     </div>
   );
@@ -504,7 +610,7 @@ const GhzVisual = ({ isHovered }) => {
             <text x="18" y="73" textAnchor="middle" fill="#f4f4f5" fontSize="8" fontFamily="monospace">B</text>
             <text x="92" y="73" textAnchor="middle" fill="#f4f4f5" fontSize="8" fontFamily="monospace">C</text>
           </svg>
-          <span className="font-mono text-xs font-semibold text-emerald-400">
+          <span className="font-mono text-xs font-semibold text-sky-300">
             {basis === 'XXX' ? 'Parity = +1' : 'Parity = −1'}
           </span>
         </div>
@@ -524,7 +630,7 @@ const GhzVisual = ({ isHovered }) => {
 const SiliconPvVisual = ({ isHovered }) => (
   <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-[#0b1815] via-[#0d0f16] to-[#0f131b]">
     <div className="flex items-center justify-between">
-      <span className="font-mono text-xs uppercase tracking-wider font-semibold text-emerald-400">
+      <span className="font-mono text-xs uppercase tracking-wider font-semibold text-sky-300">
         ACS Manuscript · Silicon PV
       </span>
       <span className="font-mono text-xs text-zinc-400">Submitted</span>
@@ -533,7 +639,7 @@ const SiliconPvVisual = ({ isHovered }) => (
     <div className="my-auto rounded-xl bg-[#131720] border border-emerald-400/20 p-5 space-y-3">
       <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
         <span>Cascaded Heterostructure Stack</span>
-        <span className="text-emerald-400 font-semibold">Carrier Separation</span>
+        <span className="text-sky-300 font-semibold">Carrier Separation</span>
       </div>
       <svg viewBox="0 0 280 96" className="w-full h-36">
         {[52, 110, 168].map((x, idx) => (
@@ -578,7 +684,7 @@ const SiliconPvVisual = ({ isHovered }) => (
 
     <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-t border-white/[0.08] pt-3">
       <span>Gond, S. P.; Tailor, N. K.</span>
-      <span className="text-emerald-400 font-medium">Clean Energy</span>
+      <span className="text-sky-300 font-medium">Clean Energy</span>
     </div>
   </div>
 );
@@ -590,15 +696,15 @@ const PerovskitePvVisual = ({ isHovered }) => {
   const [halideIdx, setHalideIdx] = useState(1);
   const halides = [
     { name: 'Cl⁻', eg: '2.65 eV', border: 'border-blue-400/40', tint: 'bg-blue-500/18 text-blue-200' },
-    { name: 'Br⁻', eg: '2.10 eV', border: 'border-emerald-400/40', tint: 'bg-emerald-500/18 text-emerald-200' },
-    { name: 'I⁻', eg: '1.62 eV', border: 'border-amber-400/40', tint: 'bg-amber-500/18 text-amber-200' },
+    { name: 'Br⁻', eg: '2.10 eV', border: 'border-emerald-400/40', tint: 'bg-emerald-500/18 text-indigo-200' },
+    { name: 'I⁻', eg: '1.62 eV', border: 'border-amber-400/40', tint: 'bg-amber-500/18 text-violet-200' },
   ];
   const active = halides[halideIdx];
 
   return (
     <div className="w-full h-full p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-[#0b1815] via-[#0d0f16] to-[#0f131b]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-xs uppercase tracking-wider font-semibold text-emerald-400">
+        <span className="font-mono text-xs uppercase tracking-wider font-semibold text-sky-300">
           ACS Manuscript · Pb-Free Perovskite
         </span>
         <div className="flex gap-1.5">
@@ -622,7 +728,7 @@ const PerovskitePvVisual = ({ isHovered }) => {
       <div className="my-auto rounded-xl bg-[#131720] border border-emerald-400/20 p-5 space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-sm font-semibold text-zinc-100">A₂B⁺B³⁺X₆ Octahedral Lattice</span>
-          <span className="font-mono text-xs font-semibold text-emerald-400">Eg ≈ {active.eg}</span>
+          <span className="font-mono text-xs font-semibold text-sky-300">Eg ≈ {active.eg}</span>
         </div>
 
         <div className="grid grid-cols-4 gap-2.5 py-1">
@@ -648,7 +754,7 @@ const PerovskitePvVisual = ({ isHovered }) => {
 
       <div className="flex items-center justify-between text-xs text-zinc-400 font-mono border-t border-white/[0.08] pt-3">
         <span>Sharma, S.; Gond, S. P.; Tailor, N. K.</span>
-        <span className="text-emerald-400 font-medium">Submitted</span>
+        <span className="text-sky-300 font-medium">Submitted</span>
       </div>
     </div>
   );

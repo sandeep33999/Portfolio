@@ -4,6 +4,7 @@ import { portfolioData, categoryMeta } from '../data/portfolioData';
 import { ProjectVisualStage } from './ProjectVisuals';
 import ArchitectureDiagram from './ArchitectureDiagram';
 import ProjectConclusion from './ProjectConclusion';
+import ProjectTour from './ProjectTour';
 import CategoryIcon from './CategoryIcon';
 import { architectureDiagrams } from '../data/architectureDiagrams';
 import { getRelatedProjects } from '../utils/recommendations';
@@ -21,9 +22,10 @@ import {
   FiX,
   FiCalendar,
   FiBookOpen,
+  FiLock,
 } from 'react-icons/fi';
 
-const DetailCarousel = ({ images, altText, fitMode = 'cover', onZoom }) => {
+const DetailCarousel = ({ images, altText, fitMode = 'cover', onZoom, darkInvert = false, noInvert = false }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -31,16 +33,18 @@ const DetailCarousel = ({ images, altText, fitMode = 'cover', onZoom }) => {
     if (isPaused || images.length <= 1) return undefined;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, 3500);
+    }, 3800);
     return () => clearInterval(timer);
   }, [images.length, isPaused]);
 
   const isContain = fitMode === 'contain';
+  const useInvert = !noInvert && (darkInvert || isContain);
 
   return (
     <div
-      className={`w-full h-full relative overflow-hidden group/carousel ${isContain ? 'bg-white' : 'bg-[var(--color-surface-alt)]'
-        }`}
+      className={`w-full h-full relative overflow-hidden group/carousel ${
+        useInvert ? 'diagram-plate' : noInvert ? 'bg-white dark:bg-[#0c0d10]' : 'bg-[var(--color-surface-alt)]'
+      }`}
     >
       {images.map((img, index) => (
         <img
@@ -48,8 +52,11 @@ const DetailCarousel = ({ images, altText, fitMode = 'cover', onZoom }) => {
           src={img}
           alt={`${altText} slide ${index + 1}`}
           onClick={() => onZoom && onZoom(images, currentIndex, altText, fitMode)}
-          className={`absolute inset-0 w-full h-full cursor-zoom-in transition-opacity duration-700 ${isContain ? 'object-contain p-3 sm:p-5' : 'object-cover'
-            } ${index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+          className={`absolute inset-0 w-full h-full cursor-zoom-in transition-opacity duration-700 ${
+            isContain ? 'object-contain p-1 sm:p-2' : 'object-cover'
+          } ${useInvert ? 'img-adaptive-diagram' : noInvert ? '' : 'img-adaptive-photo'} ${
+            index === currentIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+          }`}
         />
       ))}
 
@@ -123,14 +130,13 @@ const FurtherReadingCard = ({ item, meta, onSelectProject }) => {
     >
       <div>
         <div
-          className={`relative w-full h-28 overflow-hidden border-b border-[var(--color-border)] flex items-center justify-center ${hasDualCover
-            ? 'bg-white dark:bg-black'
-            : previewImg
-              ? useContain
-                ? 'bg-white'
+          className={`relative w-full h-32 overflow-hidden border-b border-[var(--color-border)] flex items-center justify-center ${
+            hasDualCover
+              ? 'bg-white dark:bg-[#0c0d10]'
+              : useContain || item.darkInvertCover
+                ? 'diagram-plate'
                 : 'bg-[var(--color-surface-alt)]'
-              : 'bg-[var(--color-surface-alt)]'
-            }`}
+          }`}
         >
           {hasDualCover ? (
             <>
@@ -138,13 +144,13 @@ const FurtherReadingCard = ({ item, meta, onSelectProject }) => {
                 src={item.coverImageLight}
                 alt={item.title}
                 loading="lazy"
-                className="w-full h-full object-cover dark:hidden transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover object-top dark:hidden transition-transform duration-500 group-hover:scale-105"
               />
               <img
                 src={item.coverImageDark}
                 alt={item.title}
                 loading="lazy"
-                className="w-full h-full object-cover hidden dark:block transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover object-top hidden dark:block transition-transform duration-500 group-hover:scale-105"
               />
             </>
           ) : previewImg ? (
@@ -152,8 +158,11 @@ const FurtherReadingCard = ({ item, meta, onSelectProject }) => {
               src={previewImg}
               alt={item.title}
               loading="lazy"
-              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${useContain ? 'object-contain p-2 bg-white' : 'object-cover'
-                }`}
+              className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+                useContain || item.darkInvertCover
+                  ? `${useContain ? 'object-contain p-2' : 'object-cover'} img-adaptive-diagram`
+                  : 'object-cover img-adaptive-photo'
+              }`}
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
@@ -180,11 +189,11 @@ const FurtherReadingCard = ({ item, meta, onSelectProject }) => {
             )}
           </div>
 
-          <h3 className="text-[15.5px] font-bold font-[Georgia,Cambria,serif] text-[var(--color-text-main)] group-hover:text-[var(--color-accent)] transition-colors leading-snug line-clamp-2 mb-1.5">
+          <h3 className="text-[15.5px] font-bold text-[var(--color-text-main)] group-hover:text-[var(--color-accent)] transition-colors leading-snug line-clamp-2 mb-1.5">
             {item.title}
           </h3>
 
-          <p className="text-[13px] font-[Georgia,Cambria,serif] text-[#2e1a47] dark:text-[#e2d9f3] leading-relaxed line-clamp-2">
+          <p className="text-[1rem] text-[var(--color-text-muted)] leading-[1.64] line-clamp-2">
             {item.description}
           </p>
         </div>
@@ -273,28 +282,28 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
           <button
             type="button"
             onClick={() => onSelectProject(prevProject.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl panel-surface panel-surface-interactive text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl panel-surface panel-surface-interactive text-[0.88rem] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-main)] cursor-pointer transition-colors"
           >
-            <FiArrowLeft size={13} />
+            <FiArrowLeft size={14} />
             <span>Previous</span>
           </button>
           <button
             type="button"
             onClick={() => onSelectProject(nextProject.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl panel-surface panel-surface-interactive text-xs font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl panel-surface panel-surface-interactive text-[0.88rem] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-main)] cursor-pointer transition-colors"
           >
             <span>Next</span>
-            <FiArrowRight size={13} />
+            <FiArrowRight size={14} />
           </button>
         </div>
       </div>
 
-      {/* Main Showcase Panel (Project Explanation) */}
-      <article className="panel-surface rounded-2xl p-5 sm:p-8 space-y-7">
-        <div className="space-y-3.5">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--color-text-muted)]">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-text-main)]">
-              <CategoryIcon iconKey={meta.icon} size={13} className="text-[var(--color-text-dim)]" />
+      {/* Main Showcase Panel (Guided Tour for tour-enabled projects, standard editorial for others) */}
+      <article className="panel-surface rounded-2xl p-6 sm:p-10 space-y-8">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.85rem] text-[var(--color-text-muted)]">
+            <span className="inline-flex items-center gap-1.5 font-medium text-[var(--accent-sky)]">
+              <CategoryIcon iconKey={meta.icon} size={14} className="opacity-90" />
               <span>{meta.label}</span>
             </span>
 
@@ -311,7 +320,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
             {project.metric && (
               <>
                 <span className="text-[var(--color-text-dim)]">·</span>
-                <span className="font-medium text-[var(--color-text-secondary)]">
+                <span className="font-mono font-medium text-[var(--accent-indigo)]">
                   {project.metric}
                 </span>
               </>
@@ -321,24 +330,76 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
           <h1
             id="detail-heading"
             tabIndex={-1}
-            className="text-2xl sm:text-[2rem] font-bold font-[Georgia,Cambria,serif] text-[var(--color-text-main)] leading-tight focus:outline-none"
+            className="text-[clamp(1.85rem,1.25rem+2.1vw,2.75rem)] font-bold tracking-[-0.032em] text-[var(--color-text-main)] leading-[1.14] focus:outline-none"
           >
             {project.title}
           </h1>
 
           {project.authors && (
-            <p className="text-sm text-emerald-600 dark:text-emerald-400 font-medium">
+            <p className="text-[1rem] text-[var(--color-text-secondary)] font-medium">
               Authors: {project.authors}
             </p>
           )}
 
-          <p className="text-[15.5px] sm:text-[16.5px] font-[Georgia,Cambria,serif] text-[#2e1a47] dark:text-[#e2d9f3] leading-relaxed max-w-4xl">
+          <p className="text-[1.12rem] sm:text-[1.22rem] text-[var(--color-text-muted)] leading-[1.76] max-w-[70ch]">
             {project.description}
           </p>
+
+          {project.tour && (
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="font-mono text-[0.88rem] font-medium px-3.5 py-1.5 rounded-full bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
+                  >
+                    <FiGithub size={15} />
+                    <span>Source Code</span>
+                  </a>
+                )}
+                {project.report && (
+                  <a
+                    href={project.report}
+                    target={project.report === '#' ? undefined : '_blank'}
+                    rel={project.report === '#' ? undefined : 'noopener noreferrer'}
+                    onClick={handleReportClick}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-main)] transition-colors"
+                  >
+                    <FiFileText size={15} />
+                    <span>Full Documentation</span>
+                  </a>
+                )}
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
+                  >
+                    <FiExternalLink size={15} />
+                    <span>Live Preview</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Full Interactive Media / Static Grid / Simulation Stage (omitted when hideVisualStage is true) */}
-        {!project.hideVisualStage && (
+        {/* Full Interactive Media / Static Grid / Simulation Stage (omitted when hideVisualStage or tour is true) */}
+        {!project.tour && !project.hideVisualStage && (
           project.staticImages?.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {project.staticImages.map((imgObj, idx) => {
@@ -347,7 +408,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                 return (
                   <figure
                     key={idx}
-                    className="rounded-xl overflow-hidden border border-[var(--color-border)] bg-white flex flex-col justify-between"
+                    className="rounded-xl overflow-hidden border border-[var(--color-border)] diagram-plate flex flex-col justify-between"
                   >
                     <button
                       type="button"
@@ -367,11 +428,11 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                         src={src}
                         alt={caption || `${project.title} figure ${idx + 1}`}
                         loading="lazy"
-                        className="w-full h-44 sm:h-48 object-contain"
+                        className="w-full h-44 sm:h-48 object-contain img-adaptive-diagram"
                       />
                     </button>
                     {caption && (
-                      <figcaption className="px-3 py-2 text-xs font-medium text-center text-zinc-700 bg-zinc-50 border-t border-zinc-200 font-[Georgia,Cambria,serif]">
+                      <figcaption className="px-3 py-2 text-xs font-medium text-center text-[var(--color-text-muted)] bg-[var(--color-surface-alt)] border-t border-[var(--color-border)]">
                         {caption}
                       </figcaption>
                     )}
@@ -385,7 +446,34 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
               onMouseLeave={() => setStageHovered(false)}
               className="w-full rounded-xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-surface-alt)]"
             >
-              {project.image ? (
+              {project.imageLight && project.imageDark ? (
+                <div className="w-full aspect-[16/9] max-h-[520px] relative">
+                  <div className="w-full h-full dark:hidden">
+                    <DetailCarousel
+                      key={`${project.id}-light`}
+                      images={project.imageLight}
+                      altText={project.title}
+                      fitMode={project.fitMode || 'cover'}
+                      noInvert={true}
+                      onZoom={(images, index, title, fitMode) =>
+                        setLightbox({ images, index, title, fitMode })
+                      }
+                    />
+                  </div>
+                  <div className="w-full h-full hidden dark:block">
+                    <DetailCarousel
+                      key={`${project.id}-dark`}
+                      images={project.imageDark}
+                      altText={project.title}
+                      fitMode={project.fitMode || 'cover'}
+                      noInvert={true}
+                      onZoom={(images, index, title, fitMode) =>
+                        setLightbox({ images, index, title, fitMode })
+                      }
+                    />
+                  </div>
+                </div>
+              ) : project.image ? (
                 <div className="w-full aspect-[16/9] max-h-[500px] relative">
                   {Array.isArray(project.image) ? (
                     <DetailCarousel
@@ -411,14 +499,14 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                       }
                       className={`w-full h-full cursor-zoom-in ${
                         project.fitMode === 'contain'
-                          ? 'object-contain bg-white p-3 sm:p-5'
-                          : 'object-cover'
+                          ? 'object-contain diagram-plate img-adaptive-diagram p-3 sm:p-5'
+                          : 'object-cover img-adaptive-photo'
                       }`}
                     />
                   )}
                 </div>
               ) : (
-                <div className="w-full min-h-[340px] sm:min-h-[380px] flex dark:bg-[#0d0d13]">
+                <div className="w-full min-h-[380px] sm:min-h-[430px] flex bg-[#090a0d]">
                   <ProjectVisualStage projectId={project.id} isHovered={stageHovered} />
                 </div>
               )}
@@ -426,22 +514,53 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
           )
         )}
 
-        {/* Highlights & Tech Stack */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 pt-1">
-          <div className="xl:col-span-7 space-y-3.5">
-            <h2 className="text-lg font-bold text-[#000080] dark:text-[#93c5fd]">
+        {/* Manuscript Confidentiality Notice (for submitted papers) */}
+        {project.confidentialNote && (
+          <div className="rounded-xl p-5 sm:p-6 bg-[var(--color-surface-alt)] border border-[var(--color-border-strong)] flex items-start gap-3.5">
+            <FiLock size={19} className="shrink-0 mt-1 text-[var(--accent-violet)]" />
+            <div className="space-y-1.5">
+              <p className="font-mono text-[0.82rem] uppercase tracking-[0.12em] font-semibold text-[var(--accent-violet)]">
+                Data &amp; Results Confidential
+              </p>
+              <p className="text-[1.04rem] leading-[1.72] text-[var(--color-text-secondary)] max-w-[70ch]">
+                {project.confidentialNote}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Purpose / Storytelling Section (shown across all projects) */}
+        {project.purpose && (
+          <section
+            aria-label="Purpose of this project"
+            className="border-l-2 border-[var(--accent-sky)] pl-5 sm:pl-6 py-1 space-y-2"
+          >
+            <h2 className="font-mono text-[0.82rem] uppercase tracking-[0.14em] font-semibold text-[var(--accent-sky)]">
+              Purpose
+            </h2>
+            <p className="text-[1.08rem] sm:text-[1.15rem] leading-[1.8] text-[var(--color-text-secondary)] max-w-[72ch]">
+              {project.purpose}
+            </p>
+          </section>
+        )}
+
+        {/* Highlights & Tech Stack (hidden when guided tour handles storytelling) */}
+        {!project.tour && (
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 pt-2">
+          <div className="xl:col-span-8 space-y-4">
+            <h2 className="text-[1.28rem] font-semibold tracking-[-0.02em] text-[var(--accent-sky)]">
               Key Highlights &amp; Methodology
             </h2>
-            <ul className="space-y-3 text-[14.5px] sm:text-[15.5px] font-[Georgia,Cambria,serif] text-[#2e1a47] dark:text-[#e2d9f3]">
+            <ul className="space-y-4 text-[1.06rem] sm:text-[1.13rem] leading-[1.76] text-[var(--color-text-muted)] max-w-[72ch]">
               {project.features.map((feature, idx) => {
                 const colonIdx = feature.indexOf(': ');
                 const hasHeading = colonIdx > 0 && colonIdx <= 68 && !feature.slice(0, colonIdx).includes('http');
                 return (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 font-bold shrink-0 text-[var(--color-text-dim)]">
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="mt-1 font-bold shrink-0 text-[var(--accent-sky)]">
                       ▸
                     </span>
-                    <span className="leading-relaxed">
+                    <span className="leading-[1.76]">
                       {hasHeading ? (
                         <>
                           <strong className="font-semibold text-[var(--color-text-main)]">
@@ -459,16 +578,16 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
             </ul>
           </div>
 
-          <div className="xl:col-span-5 space-y-5">
+          <div className="xl:col-span-4 space-y-6">
             <div>
-              <h2 className="text-lg font-bold text-[#000080] dark:text-[#93c5fd] mb-3">
+              <h2 className="text-[1.15rem] font-bold text-[var(--color-text-main)] mb-3.5">
                 Technologies &amp; Tools
               </h2>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border)]"
+                    className="font-mono text-[0.9rem] font-medium px-3.5 py-1.5 rounded-lg bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border)]"
                   >
                     {t}
                   </span>
@@ -482,7 +601,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
                 >
                   <FiGithub size={15} />
                   <span>Source Code</span>
@@ -494,7 +613,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                   target={project.report === '#' ? undefined : '_blank'}
                   rel={project.report === '#' ? undefined : 'noopener noreferrer'}
                   onClick={handleReportClick}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border-strong)] hover:border-[var(--color-accent)] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-main)] transition-colors"
                 >
                   <FiFileText size={15} />
                   <span>{reportNote ? 'PDF / PPT Upload Pending' : 'Report / Slides'}</span>
@@ -505,7 +624,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-accent)] text-white hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
                 >
                   <FiExternalLink size={15} />
                   <span>Live Preview</span>
@@ -514,7 +633,18 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
             </div>
           </div>
         </div>
+        )}
       </article>
+
+      {/* Interactive Guided Tour (when defined for this project) */}
+      {project.tour && (
+        <ProjectTour
+          tour={project.tour}
+          onZoom={(images, index, title, fitMode) =>
+            setLightbox({ images, index, title, fitMode })
+          }
+        />
+      )}
 
       {/* Conclusion & Future Scope (when defined for this project) */}
       {project.conclusion && <ProjectConclusion conclusion={project.conclusion} />}
@@ -532,7 +662,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
         >
           <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider mb-1 text-[var(--color-text-muted)]">
+              <div className="inline-flex items-center gap-1.5 text-[0.84rem] font-semibold uppercase tracking-wider mb-1 text-[var(--color-text-muted)]">
                 <FiBookOpen size={13} />
                 <span>Further Reading</span>
               </div>
@@ -549,7 +679,7 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
             <button
               type="button"
               onClick={onBack}
-              className="text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
+              className="text-[0.88rem] font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text-main)] transition-colors cursor-pointer"
             >
               View all projects →
             </button>

@@ -82,9 +82,9 @@ const Contact = ({ standalone = false }) => {
         }`}
     >
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.04 }}
         transition={{ duration: 0.35 }}
       >
         <div className="mb-6">
@@ -102,16 +102,16 @@ const Contact = ({ standalone = false }) => {
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           <div className="xl:col-span-5 space-y-4">
-            <p className="text-[var(--color-text-muted)] text-sm sm:text-base leading-relaxed font-['Cambria',Georgia,serif]">
-              Open to working and learning in Data Science, ML/DL, Engineering, Quantum & Post-Quantum Cryptography, and emerging quantum technologies. Feel free to reach out!
+            <p className="text-[var(--color-text-muted)] text-[1.06rem] sm:text-[1.12rem] leading-[1.74]">
+              Open to working and learning in Data Science, ML/DL, Engineering, Quantum &amp; Post-Quantum Cryptography, and emerging quantum technologies. Feel free to reach out!
             </p>
 
             <div className="panel-surface rounded-2xl p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <FiMail size={18} className="text-[var(--color-text-muted)] shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-xs text-[var(--color-text-dim)] font-medium">Direct Email</p>
-                  <p className="text-sm font-semibold text-[var(--color-text-main)] truncate font-['Cambria',Georgia,serif]">
+                  <p className="text-[0.84rem] text-[var(--color-text-dim)] font-medium">Direct Email</p>
+                  <p className="text-[0.98rem] font-semibold text-[var(--color-text-main)] truncate">
                     {email}
                   </p>
                 </div>
@@ -119,9 +119,9 @@ const Contact = ({ standalone = false }) => {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--color-surface-alt)] hover:bg-[var(--color-accent)] hover:text-white text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors cursor-pointer"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[0.88rem] font-medium bg-[var(--color-surface-alt)] hover:bg-[var(--color-text-main)] hover:text-[var(--color-bg)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors cursor-pointer"
               >
-                {copied ? <FiCheck size={14} className="text-emerald-500" /> : <FiCopy size={14} />}
+                {copied ? <FiCheck size={14} className="text-[var(--accent-sky)]" /> : <FiCopy size={14} />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
@@ -154,7 +154,7 @@ const Contact = ({ standalone = false }) => {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                    className="block text-[0.92rem] font-semibold text-[var(--color-text-secondary)] mb-1.5"
                   >
                     Name
                   </label>
@@ -165,14 +165,14 @@ const Contact = ({ standalone = false }) => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-[1rem] text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-text-main)] transition-colors"
                     placeholder="Your name"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                    className="block text-[0.92rem] font-semibold text-[var(--color-text-secondary)] mb-1.5"
                   >
                     Email
                   </label>
@@ -183,7 +183,7 @@ const Contact = ({ standalone = false }) => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors"
+                    className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-[1rem] text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-text-main)] transition-colors"
                     placeholder="you@example.com"
                   />
                 </div>
@@ -192,7 +192,7 @@ const Contact = ({ standalone = false }) => {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-xs font-semibold text-[var(--color-text-secondary)] mb-1.5"
+                  className="block text-[0.92rem] font-semibold text-[var(--color-text-secondary)] mb-1.5"
                 >
                   Message
                 </label>
@@ -203,7 +203,7 @@ const Contact = ({ standalone = false }) => {
                   onChange={handleChange}
                   required
                   rows="4"
-                  className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-accent)] transition-colors resize-none"
+                  className="w-full bg-[var(--color-surface-alt)] border border-[var(--color-border)] rounded-xl px-4 py-3 text-[1rem] text-[var(--color-text-main)] placeholder:text-[var(--color-text-dim)] focus:outline-none focus:bg-[var(--color-surface)] focus:border-[var(--color-text-main)] transition-colors resize-none"
                   placeholder="Write your message here..."
                 />
               </div>
@@ -220,10 +220,10 @@ const Contact = ({ standalone = false }) => {
               {status.text && (
                 <div
                   role="status"
-                  className={`flex items-center justify-center gap-2 text-sm font-medium pt-1 ${status.type === 'success'
-                    ? 'text-emerald-600 dark:text-emerald-400'
+                  className={`flex items-center justify-center gap-2 text-[0.95rem] font-medium pt-1 ${status.type === 'success'
+                    ? 'text-[var(--accent-sky)]'
                     : status.type === 'error'
-                      ? 'text-rose-600 dark:text-rose-400'
+                      ? 'text-[var(--accent-rose)]'
                       : 'text-[var(--color-accent)]'
                     }`}
                 >

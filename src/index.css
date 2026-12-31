@@ -8,75 +8,93 @@
 }
 
 /* ==========================================================================
-   Theme Tokens — Light (Pure White) & Dark (Editorial Charcoal)
-   Automatically synced with OS prefers-color-scheme + manual override
+   Monochrome Theme Tokens
+   Light: Pure architectural white & ink black
+   Dark:  Futuristic obsidian carbon, titanium hairlines & glass depth
    ========================================================================== */
 :root {
   color-scheme: light;
-  --color-bg: #ffffff;
-  --color-sidebar-bg: #f6f7f9;
+  --color-bg: #fcfcfd;
+  --color-sidebar-bg: #f5f6f9;
   --color-surface: #ffffff;
-  --color-surface-alt: #f4f5f7;
-  --color-surface-hover: #eceef2;
-  --color-border: #e5e7eb;
-  --color-border-strong: #d1d5db;
-  --color-text-main: #18181b;
-  --color-text-secondary: #3f3f46;
-  --color-text-muted: #52525b;
-  --color-text-dim: #71717a;
-  --color-accent: #2563eb;
-  --color-accent-soft: rgba(37, 99, 235, 0.1);
-  --color-nav-active-bg: #e7e9ee;
-  --color-nav-active-text: #111827;
-  --color-nav-text: #52525b;
-  --color-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --color-shadow-hover: 0 10px 24px -12px rgba(15, 23, 42, 0.12);
-  --map-blue-bg: rgba(59, 130, 246, 0.075);
-  --map-blue-border: rgba(37, 99, 235, 0.34);
-  --map-blue-text: #1d4ed8;
-  --map-amber-bg: rgba(245, 158, 11, 0.085);
-  --map-amber-border: rgba(217, 119, 6, 0.36);
-  --map-amber-text: #b45309;
-  --map-mint-bg: rgba(16, 185, 129, 0.08);
-  --map-mint-border: rgba(5, 150, 105, 0.34);
-  --map-mint-text: #047857;
-  --map-rose-bg: rgba(244, 63, 94, 0.08);
-  --map-rose-border: rgba(225, 29, 72, 0.34);
-  --map-rose-text: #be123c;
+  --color-surface-alt: #f2f4f8;
+  --color-surface-hover: #e7eaf2;
+  --color-border: rgba(18, 25, 44, 0.09);
+  --color-border-strong: rgba(18, 25, 44, 0.19);
+  --color-text-main: #111622;
+  --color-text-secondary: #22293a;
+  --color-text-muted: #404759;
+  --color-text-dim: #5d6477;
+  /* Rich near-black editorial accents for light mode (no pure flat grey, no green/yellow) */
+  --accent-sky: #0b3a53;
+  --accent-indigo: #1a2c5b;
+  --accent-amber: #2c2f3f;
+  --accent-violet: #2d1f4d;
+  --accent-rose: #4f1c2d;
+  --accent-emerald: #1a2c5b;
+  --color-accent: #16213e;
+  --color-accent-soft: rgba(22, 33, 62, 0.06);
+  --color-nav-active-bg: #e6e9f2;
+  --color-nav-active-text: #111622;
+  --color-nav-text: #454c5e;
+  --color-shadow: 0 1px 2px rgba(17, 22, 34, 0.045);
+  --color-shadow-hover: 0 16px 36px -16px rgba(17, 22, 34, 0.16);
+  --specular-line: linear-gradient(90deg, transparent, rgba(17, 22, 34, 0.09), transparent);
+
+  --map-blue-bg: rgba(17, 17, 20, 0.04);
+  --map-blue-border: rgba(17, 17, 20, 0.22);
+  --map-blue-text: #18181b;
+  --map-amber-bg: rgba(17, 17, 20, 0.05);
+  --map-amber-border: rgba(17, 17, 20, 0.28);
+  --map-amber-text: #27272a;
+  --map-mint-bg: rgba(17, 17, 20, 0.04);
+  --map-mint-border: rgba(17, 17, 20, 0.24);
+  --map-mint-text: #18181b;
+  --map-rose-bg: rgba(17, 17, 20, 0.05);
+  --map-rose-border: rgba(17, 17, 20, 0.30);
+  --map-rose-text: #18181b;
 }
 
 .dark {
   color-scheme: dark;
-  --color-bg: #1b1b1e;
-  --color-sidebar-bg: #1e1e21;
-  --color-surface: #222226;
-  --color-surface-alt: #28282d;
-  --color-surface-hover: #303037;
+  --color-bg: #07080a;
+  --color-sidebar-bg: rgba(11, 12, 15, 0.88);
+  --color-surface: rgba(18, 20, 24, 0.78);
+  --color-surface-alt: rgba(255, 255, 255, 0.045);
+  --color-surface-hover: rgba(255, 255, 255, 0.085);
   --color-border: rgba(255, 255, 255, 0.09);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
-  --color-text-main: #e4e4e7;
-  --color-text-secondary: #c4c4cc;
-  --color-text-muted: #a1a1aa;
-  --color-text-dim: #7c7c85;
-  --color-accent: #60a5fa;
-  --color-accent-soft: rgba(96, 165, 250, 0.14);
-  --color-nav-active-bg: #2e2e33;
-  --color-nav-active-text: #f4f4f5;
-  --color-nav-text: #9a9aa4;
-  --color-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --color-shadow-hover: 0 14px 28px -14px rgba(0, 0, 0, 0.6);
-  --map-blue-bg: rgba(59, 130, 246, 0.11);
-  --map-blue-border: rgba(96, 165, 250, 0.35);
-  --map-blue-text: #93c5fd;
-  --map-amber-bg: rgba(245, 158, 11, 0.11);
-  --map-amber-border: rgba(251, 191, 36, 0.35);
-  --map-amber-text: #fcd34d;
-  --map-mint-bg: rgba(16, 185, 129, 0.11);
-  --map-mint-border: rgba(52, 211, 153, 0.35);
-  --map-mint-text: #6ee7b7;
-  --map-rose-bg: rgba(244, 63, 94, 0.11);
-  --map-rose-border: rgba(251, 113, 133, 0.36);
-  --map-rose-text: #fda4af;
+  --color-border-strong: rgba(255, 255, 255, 0.20);
+  --color-text-main: #f5f6f8;
+  --color-text-secondary: #e2e5ed;
+  --color-text-muted: #b5b9c7;
+  --color-text-dim: #8b90a2;
+  --accent-sky: #7dd3fc;
+  --accent-indigo: #93c5fd;
+  --accent-amber: #cbd5e1;
+  --accent-violet: #c4b5fd;
+  --accent-rose: #fda4af;
+  --accent-emerald: #93c5fd;
+  --color-accent: #f5f6f8;
+  --color-accent-soft: rgba(255, 255, 255, 0.07);
+  --color-nav-active-bg: rgba(255, 255, 255, 0.10);
+  --color-nav-active-text: #ffffff;
+  --color-nav-text: #8c8e9c;
+  --color-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --color-shadow-hover: 0 22px 48px -18px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --specular-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+
+  --map-blue-bg: rgba(255, 255, 255, 0.045);
+  --map-blue-border: rgba(255, 255, 255, 0.20);
+  --map-blue-text: #e4e4e7;
+  --map-amber-bg: rgba(255, 255, 255, 0.055);
+  --map-amber-border: rgba(255, 255, 255, 0.24);
+  --map-amber-text: #f4f4f5;
+  --map-mint-bg: rgba(255, 255, 255, 0.045);
+  --map-mint-border: rgba(255, 255, 255, 0.20);
+  --map-mint-text: #e4e4e7;
+  --map-rose-bg: rgba(255, 255, 255, 0.055);
+  --map-rose-border: rgba(255, 255, 255, 0.26);
+  --map-rose-text: #f4f4f5;
 }
 
 @layer base {
@@ -90,17 +108,24 @@
     background-color: var(--color-bg);
     color: var(--color-text-main);
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.74;
+    text-align: start;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   section[id] {
@@ -108,12 +133,33 @@
   }
 }
 
-/* Adaptive Editorial Card Surface */
+/* ================= FUTURISTIC DARK GLASS SURFACES ================= */
+
 .panel-surface {
+  position: relative;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   box-shadow: var(--color-shadow);
-  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .panel-surface {
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* Specular hairline edge along the top of dark cards */
+.dark .panel-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--specular-line);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.75;
 }
 
 .panel-surface-interactive:hover {
@@ -121,22 +167,78 @@
   box-shadow: var(--color-shadow-hover);
 }
 
-/* Adaptive Sidebar Surface */
 .sidebar-surface {
   background-color: var(--color-sidebar-bg);
   border-color: var(--color-border);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-/* Native Modal Dialog Scroll Containment */
+.dark .sidebar-surface {
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* ================= DARK-MODE IMAGE ADAPTATION =================
+   Prevents blinding white-background plots/diagrams on dark surfaces
+   while preserving photo richness and scientific plot hue fidelity.
+   ================================================================== */
+
+.dark .img-adaptive-photo {
+  filter: brightness(0.90) contrast(1.05);
+  transition: filter 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .group:hover .img-adaptive-photo {
+  filter: brightness(0.97) contrast(1.05);
+}
+
+/* Smart dark inversion for pure-white diagrams, circuits & matplotlib plots:
+   flips white background to obsidian charcoal while preserving curve hues! */
+.dark .img-adaptive-diagram {
+  filter: invert(0.925) hue-rotate(180deg) contrast(1.08) brightness(0.96);
+  transition: filter 0.3s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.diagram-plate {
+  background-color: #ffffff;
+}
+
+.dark .diagram-plate {
+  background-color: #131418;
+}
+
+/* Dark-mode ambient architectural grid & scan gleam */
+.dark-grid-layer {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 0.55; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(115vh); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark-scan-beam {
+    animation: scanSweep 14s linear infinite;
+  }
+}
+
+/* Modal & View Transitions */
 dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog::backdrop {
-  background: rgba(9, 9, 11, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 6, 8, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -149,66 +251,73 @@ dialog::backdrop {
   }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-dim); }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-strong);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-dim);
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
+/* Marquee */
 @keyframes marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
-
 @keyframes marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
-
 .animate-marquee-left,
 .animate-marquee-right {
   display: flex;
   width: max-content;
 }
-
 @media (prefers-reduced-motion: no-preference) {
-  .animate-marquee-left {
-    animation: marquee-left 34s linear infinite;
-  }
-  .animate-marquee-right {
-    animation: marquee-right 38s linear infinite;
-  }
+  .animate-marquee-left { animation: marquee-left 36s linear infinite; }
+  .animate-marquee-right { animation: marquee-right 42s linear infinite; }
 }
-
 .marquee-wrapper:hover .animate-marquee-left,
 .marquee-wrapper:hover .animate-marquee-right {
   animation-play-state: paused;
+}
+
+/* Refined studio gradient headline (dark mode) */
+.dark .headline-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e7f0 62%, #9aa3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes cursorBlink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caret-blink {
+    animation: cursorBlink 1.15s ease-in-out infinite;
+  }
+}
+
+/* Soft slow ambient aurora drift in dark mode */
+@keyframes auroraDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2%, 3%, 0) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark-aurora-a {
+    animation: auroraDrift 22s ease-in-out infinite;
+  }
+  .dark-aurora-b {
+    animation: auroraDrift 28s ease-in-out infinite reverse;
+  }
+}
+
+/* Subtle perspective for scroll-reactive / hover cards */
+.card-perspective {
+  transform-style: preserve-3d;
 }

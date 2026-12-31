@@ -79,14 +79,7 @@ const Profile = ({ onSelectProject }) => {
       <section className="space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            {/* <h1
-              id="profile-heading"
-              tabIndex={-1}
-              className="text-3xl sm:text-[2.15rem] font-bold text-[var(--color-text-main)] leading-tight focus:outline-none"
-            >
-              Profile
-            </h1> */}
-            <p className="text-[13px] italic text-[var(--color-text-muted)] mt-1 leading-snug">
+            <p className="text-[0.95rem] italic text-[var(--color-text-muted)] mt-1 leading-snug">
               {personal.tagline}
             </p>
           </div>
@@ -95,14 +88,14 @@ const Profile = ({ onSelectProject }) => {
             href={personal.resumeLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:bg-[var(--color-accent)] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.95rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
           >
             <span>Download Resume</span>
             <FiArrowUpRight size={15} />
           </a>
         </div>
 
-        <div className="panel-surface rounded-2xl p-5 sm:p-7">
+        <div className="panel-surface rounded-2xl p-6 sm:p-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
             {/* Large, clearly visible profile portrait */}
             <div className="md:col-span-5 flex justify-center md:justify-start">
@@ -116,45 +109,45 @@ const Profile = ({ onSelectProject }) => {
             </div>
 
             {/* Bio & Links */}
-            <div className="md:col-span-7 min-w-0 space-y-3.5 text-center md:text-left">
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                <h2 className="text-2xl sm:text-[1.75rem] font-bold text-[var(--color-text-main)] leading-tight font-['Cambria',Georgia,serif]">
+            <div className="md:col-span-7 min-w-0 space-y-4 text-center md:text-left">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                <h2 className="text-2xl sm:text-[2rem] font-bold text-[var(--color-text-main)] leading-tight">
                   {personal.name}
                 </h2>
-                <span className="inline-flex items-center gap-1 text-xs sm:text-[13px] text-[var(--color-text-muted)] font-['Cambria',Georgia,serif]">
-                  <FiMapPin size={13} />
+                <span className="inline-flex items-center gap-1.5 text-[0.95rem] text-[var(--color-text-muted)] dark:text-[var(--accent-sky)]">
+                  <FiMapPin size={14} />
                   <span>{personal.location}</span>
                 </span>
               </div>
 
-              <p className="text-sm sm:text-[15.5px] text-[var(--color-text-secondary)] leading-relaxed font-['Cambria',Georgia,serif]">
+              <p className="text-[1.06rem] sm:text-[1.12rem] text-[var(--color-text-secondary)] leading-[1.76] whitespace-pre-line">
                 {personal.about}
               </p>
 
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-2">
                 <a
                   href={personal.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[0.92rem] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
                 >
-                  <FiGithub size={14} />
+                  <FiGithub size={15} />
                   <span>GitHub</span>
                 </a>
                 <a
                   href={personal.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[0.92rem] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
                 >
-                  <FiLinkedin size={14} />
+                  <FiLinkedin size={15} />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={`mailto:${personal.email}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[0.92rem] font-semibold bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-main)] border border-[var(--color-border)] transition-colors"
                 >
-                  <FiMail size={14} />
+                  <FiMail size={15} />
                   <span className="truncate max-w-[230px] sm:max-w-none">{personal.email}</span>
                 </a>
               </div>
@@ -182,7 +175,7 @@ const Profile = ({ onSelectProject }) => {
           <button
             type="button"
             onClick={() => setCategoryFilter('all')}
-            className={`flex-none cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${categoryFilter === 'all'
+            className={`flex-none cursor-pointer px-4 py-2 rounded-lg text-[0.94rem] font-medium border transition-colors ${categoryFilter === 'all'
               ? 'bg-[var(--color-text-main)] text-[var(--color-bg)] border-transparent'
               : 'bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border-[var(--color-border)] hover:text-[var(--color-text-main)]'
               }`}
@@ -197,7 +190,7 @@ const Profile = ({ onSelectProject }) => {
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`flex-none cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${active
+                className={`flex-none cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-[0.94rem] font-medium border transition-colors ${active
                   ? 'bg-[var(--color-nav-active-bg)] text-[var(--color-nav-active-text)] border-[var(--color-border-strong)]'
                   : 'bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border-[var(--color-border)] hover:text-[var(--color-text-main)]'
                   }`}
@@ -222,7 +215,7 @@ const Profile = ({ onSelectProject }) => {
                   <span className="font-mono text-2xl font-bold text-[var(--color-text-main)]">
                     {year}
                   </span>
-                  <p className="text-xs text-[var(--color-text-dim)] font-mono">
+                  <p className="text-[0.84rem] text-[var(--color-text-dim)] font-mono">
                     {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
                   </p>
                 </div>
@@ -256,7 +249,7 @@ const Profile = ({ onSelectProject }) => {
                             }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+                            <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[0.84rem]">
                               <span className="inline-flex items-center gap-1.5 font-medium text-[var(--color-text-muted)]">
                                 <CategoryIcon iconKey={meta.icon} size={12} className="text-[var(--color-text-dim)]" />
                                 <span>{isProject ? 'Project' : entry.subtitle}</span>
@@ -268,39 +261,39 @@ const Profile = ({ onSelectProject }) => {
                             </div>
 
                             {entry.metric && (
-                              <span className="text-[11px] font-medium text-[var(--color-text-muted)]">
+                              <span className="text-[0.84rem] font-medium text-[var(--color-text-muted)] dark:text-[var(--accent-sky)]">
                                 {entry.metric}
                               </span>
                             )}
                           </div>
 
                           <div className="flex items-start justify-between gap-3">
-                            <div className="min-w-0 space-y-1">
+                            <div className="min-w-0 space-y-1.5">
                               <h3
-                                className={`text-[15.5px] font-bold font-[Georgia,Cambria,serif] text-[var(--color-text-main)] leading-snug ${isProject ? 'group-hover:text-[var(--color-accent)] transition-colors' : ''
+                                className={`text-[1.15rem] font-bold text-[var(--color-text-main)] leading-snug ${isProject ? 'group-hover:text-[var(--accent-sky)] transition-colors' : ''
                                   }`}
                               >
                                 {entry.title}
                               </h3>
-                              <p className="text-[13px] sm:text-[14px] font-[Georgia,Cambria,serif] text-[#2e1a47] dark:text-[#e2d9f3] leading-relaxed">
+                              <p className="text-[1.02rem] sm:text-[1.06rem] text-[var(--color-text-muted)] leading-[1.7]">
                                 {entry.description}
                               </p>
                             </div>
 
                             {isProject && (
                               <FiArrowRight
-                                size={15}
-                                className="shrink-0 mt-1 text-[var(--color-text-dim)] group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 transition-all"
+                                size={16}
+                                className="shrink-0 mt-1 text-[var(--color-text-dim)] group-hover:text-[var(--accent-sky)] group-hover:translate-x-0.5 transition-all"
                               />
                             )}
                           </div>
 
                           {entry.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 mt-3 pt-2.5 border-t border-[var(--color-border)]">
+                            <div className="flex flex-wrap gap-1.5 mt-3.5 pt-3 border-t border-[var(--color-border)]">
                               {entry.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
+                                  className="text-[0.88rem] font-medium px-3 py-1 rounded-md bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
                                 >
                                   {tag}
                                 </span>
@@ -320,31 +313,31 @@ const Profile = ({ onSelectProject }) => {
 
       {/* Experience & Education */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-5 pt-4 border-t border-[var(--color-border)]">
-        <div className="xl:col-span-6 panel-surface rounded-2xl p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <FiBriefcase size={16} className="text-[var(--color-text-muted)]" />
-            <h2 className="text-lg font-bold text-[var(--color-text-main)]">Experience</h2>
+        <div className="xl:col-span-6 panel-surface rounded-2xl p-6 space-y-4">
+          <div className="flex items-center gap-2.5">
+            <FiBriefcase size={18} className="text-[var(--color-text-muted)] dark:text-[var(--accent-sky)]" />
+            <h2 className="text-[1.28rem] font-bold text-[var(--color-text-main)]">Experience</h2>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {experience.map((exp) => (
               <div
                 key={exp.id}
-                className="rounded-xl bg-[var(--color-surface-alt)]/75 border border-[var(--color-border)] p-4 space-y-2"
+                className="rounded-xl bg-[var(--color-surface-alt)]/75 border border-[var(--color-border)] p-5 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-[var(--color-text-main)]">{exp.role}</h3>
-                  <span className="font-mono text-xs text-amber-600 dark:text-amber-300">
+                  <h3 className="text-[1.06rem] font-bold text-[var(--color-text-main)]">{exp.role}</h3>
+                  <span className="font-mono text-[0.84rem] text-[var(--accent-sky)]">
                     {exp.duration}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-[var(--color-text-muted)]">
+                <p className="text-[0.94rem] font-medium text-[var(--color-text-muted)]">
                   {exp.company} · {exp.description}
                 </p>
-                <ul className="space-y-1 text-xs sm:text-sm text-[var(--color-text-secondary)] pt-1">
+                <ul className="space-y-2 text-[1.02rem] leading-[1.68] text-[var(--color-text-secondary)] pt-1">
                   {exp.achievements.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-amber-500 mt-0.5">▸</span>
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="text-[var(--accent-violet)] mt-0.5 shrink-0">▸</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -354,28 +347,28 @@ const Profile = ({ onSelectProject }) => {
           </div>
         </div>
 
-        <div className="xl:col-span-6 panel-surface rounded-2xl p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <FiBook size={16} className="text-[var(--color-text-muted)]" />
-            <h2 className="text-lg font-bold text-[var(--color-text-main)]">Education</h2>
+        <div className="xl:col-span-6 panel-surface rounded-2xl p-6 space-y-4">
+          <div className="flex items-center gap-2.5">
+            <FiBook size={18} className="text-[var(--color-text-muted)] dark:text-[var(--accent-violet)]" />
+            <h2 className="text-[1.28rem] font-bold text-[var(--color-text-main)]">Education</h2>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {education.map((edu) => (
               <div
                 key={edu.id}
-                className="rounded-xl bg-[var(--color-surface-alt)]/75 border border-[var(--color-border)] p-3.5 flex items-center justify-between gap-3"
+                className="rounded-xl bg-[var(--color-surface-alt)]/75 border border-[var(--color-border)] p-4 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <h3 className="text-sm font-bold text-[var(--color-text-main)]">{edu.degree}</h3>
-                  <p className="text-xs text-[var(--color-text-muted)] mt-0.5">{edu.institution}</p>
+                  <h3 className="text-[1.06rem] font-bold text-[var(--color-text-main)]">{edu.degree}</h3>
+                  <p className="text-[0.95rem] text-[var(--color-text-muted)] mt-0.5">{edu.institution}</p>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="font-mono text-xs text-[var(--color-text-secondary)]">
+                  <p className="font-mono text-[0.86rem] text-[var(--color-text-secondary)]">
                     {edu.duration}
                   </p>
                   {edu.highlight && (
-                    <p className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <p className="text-[0.84rem] font-medium text-[var(--accent-indigo)] mt-0.5">
                       {edu.highlight}
                     </p>
                   )}
@@ -385,15 +378,15 @@ const Profile = ({ onSelectProject }) => {
           </div>
 
           {coursework?.length > 0 && (
-            <div className="pt-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-dim)] mb-2">
+            <div className="pt-2">
+              <p className="text-[0.84rem] font-semibold uppercase tracking-wider text-[var(--color-text-dim)] mb-2.5">
                 Relevant Coursework
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {coursework.map((course) => (
                   <span
                     key={course}
-                    className="text-xs font-medium px-2.5 py-1 rounded-lg bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
+                    className="text-[0.94rem] font-medium px-3.5 py-1.5 rounded-lg bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
                   >
                     {course}
                   </span>

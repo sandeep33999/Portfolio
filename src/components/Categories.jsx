@@ -52,7 +52,7 @@ const Categories = ({ onSelectProject }) => {
                     {cat.label}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-text-muted)] shrink-0">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[0.88rem] text-[var(--color-text-muted)] shrink-0">
                   <FiFolder size={13} />
                   <span>{items.length}</span>
                 </span>
@@ -67,17 +67,17 @@ const Categories = ({ onSelectProject }) => {
                       className="group w-full text-left px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[var(--color-surface-alt)]/70 transition-colors cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <h3 className="text-[15.5px] font-bold font-[Georgia,Cambria,serif] text-[var(--color-text-main)] group-hover:text-[var(--color-accent)] transition-colors leading-snug">
+                        <h3 className="text-[1.12rem] font-bold text-[var(--color-text-main)] group-hover:text-[var(--accent-sky)] transition-colors leading-snug">
                           {project.title}
                         </h3>
-                        <p className="text-xs text-[var(--color-text-muted)] mt-0.5 line-clamp-1">
+                        <p className="text-[0.94rem] text-[var(--color-text-muted)] mt-0.5 line-clamp-1">
                           {project.metric || project.badge}
                         </p>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
                         {project.date && (
-                          <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--color-text-dim)]">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[0.84rem] text-[var(--color-text-dim)]">
                             <FiCalendar size={11} />
                             <span>{project.date}</span>
                           </span>

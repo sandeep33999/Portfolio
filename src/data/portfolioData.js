@@ -1,48 +1,54 @@
 import resumePdf from '../assets/sandeep__Machine_learning_CV.pdf';
+// Profile portrait kept untouched at full original resolution
 import profilePic from '../assets/IMG_20260504_061737.png';
 
-import ecom1 from '../assets/e-commerce_data/Pasted image.png';
-import ecom2 from '../assets/e-commerce_data/Pasted image (2).png';
-import ecom3 from '../assets/e-commerce_data/Pasted image (3).png';
-import ecom4 from '../assets/e-commerce_data/Pasted image (4).png';
-import ecom5 from '../assets/e-commerce_data/Pasted image (5).png';
-import ecom6 from '../assets/e-commerce_data/Pasted image (6).png';
-import ecom7 from '../assets/e-commerce_data/Pasted image (7).png';
-import ecom8 from '../assets/e-commerce_data/Pasted image (8).png';
-import ecom9 from '../assets/e-commerce_data/Pasted image (9).png';
+// Dual-theme optimized SARC E-Commerce screenshots
+import sarcStoreLight from '../assets/sarc-ecommerce/store-light.webp';
+import sarcStoreDark from '../assets/sarc-ecommerce/store-dark.webp';
+import sarcAdminLight from '../assets/sarc-ecommerce/admin-light.webp';
+import sarcAdminDark from '../assets/sarc-ecommerce/admin-dark.webp';
+import sarcLoginLight from '../assets/sarc-ecommerce/login-light.webp';
+import sarcLoginDark from '../assets/sarc-ecommerce/login-dark.webp';
+import sarcMobileLight from '../assets/sarc-ecommerce/mobile-light.webp';
+import sarcMobileDark from '../assets/sarc-ecommerce/mobile-dark.webp';
 
-import ml1 from '../assets/ML/Pasted image.png';
-import ml2 from '../assets/ML/Pasted image (2).png';
+// Custom dual-theme vector neural-network diagram for ML Models from Scratch
+import mlScratchNnLight from '../assets/covers/ml-scratch-nn-light.svg';
+import mlScratchNnDark from '../assets/covers/ml-scratch-nn-dark.svg';
 
-import qkdRtCover from '../assets/quantum/rt/free_space.png';
+import qkdRtCover from '../assets/opt/quantum/rt/free_space.webp';
 import qkdTurbCover from '../assets/covers/qkd-atmospheric-turbulence.svg';
-import sentimentCover from '../assets/covers/sentiment-analysis.png';
-import fruitVegCover from '../assets/covers/fruits.png';
-import fruitVegDetailImg from '../assets/covers/fruits_inside_description.png';
-import ghzCover from '../assets/covers/ghz-secret-sharing.svg';
-import strokeCoverLight from '../assets/covers/stroke-prediction-light.jpg';
-import strokeCoverDark from '../assets/covers/stroke-prediction-dark.jpg';
-import mlScratchCover from '../assets/covers/ml-from-scratch.svg';
+import sentimentCover from '../assets/opt/covers/sentiment-analysis.webp';
+import fruitVegCoverLight from '../assets/opt/covers/fruits.webp';
+import fruitVegCoverDark from '../assets/opt/covers/fruits-dark.webp';
+import fruitVegDetailImg from '../assets/opt/covers/fruits_inside_description.webp';
+import ghzCover from '../assets/opt/covers/ghz-secret-sharing.webp';
+import strokeCoverLight from '../assets/opt/covers/stroke-prediction-light.webp';
+import strokeCoverDark from '../assets/opt/covers/stroke-prediction-dark.webp';
+import strokePipelineLight from '../assets/covers/stroke-pipeline-light.svg';
+import strokePipelineDark from '../assets/covers/stroke-pipeline-dark.svg';
+import mlScratchCover from '../assets/opt/covers/ml-from-scratch.webp';
 import siliconPvCover from '../assets/covers/B23ph1019_SCAPS-1D.svg';
-import perovskiteCover from '../assets/covers/Picture1.svg';
-import earthquakeCover from '../assets/covers/earth.png';
+import perovskiteCover from '../assets/opt/covers/Picture1.webp';
+import earthquakeCoverLight from '../assets/opt/covers/earth.webp';
+import earthquakeCoverDark from '../assets/opt/covers/earth-dark.webp';
 import qkdRt1 from '../assets/quantum/rt/1st_Free_Space/working_process.svg';
 import qkdRt2 from '../assets/quantum/rt/1st_Free_Space/Irradiance.svg';
-import qkdRt3 from '../assets/quantum/rt/1st_Free_Space/Molecular.svg';
-import qkdRt4 from '../assets/quantum/rt/1st_Free_Space/transmittance_regimes.png';
-import qkdRt5 from '../assets/quantum/rt/1st_Free_Space/bb84_eval.png';
-import qkdRt6 from '../assets/quantum/rt/1st_Free_Space/bbm92_eval.png';
+import qkdRt3 from '../assets/opt/quantum/rt/1st_Free_Space/Molecular.webp';
+import qkdRt4 from '../assets/opt/quantum/rt/1st_Free_Space/transmittance_regimes.webp';
+import qkdRt5 from '../assets/opt/quantum/rt/1st_Free_Space/bb84_eval.webp';
+import qkdRt6 from '../assets/opt/quantum/rt/1st_Free_Space/bbm92_eval.webp';
 
-import qkdTurb1 from '../assets/quantum/turb/pdt_comparison.png';
-import qkdTurb2 from '../assets/quantum/turb/pdt_down_up.png';
-import qkdTurb3 from '../assets/quantum/turb/mean_transmittance.png';
-import qkdTurb4 from '../assets/quantum/turb/cubesat_range.png';
-import qkdTurb5 from '../assets/quantum/turb/cubesat_qber.png';
-import qkdTurb6 from '../assets/quantum/turb/refraction_scintillation.png';
+import qkdTurb1 from '../assets/opt/quantum/turb/pdt_comparison.webp';
+import qkdTurb2 from '../assets/opt/quantum/turb/pdt_down_up.webp';
+import qkdTurb3 from '../assets/opt/quantum/turb/mean_transmittance.webp';
+import qkdTurb4 from '../assets/opt/quantum/turb/cubesat_range.webp';
+import qkdTurb5 from '../assets/opt/quantum/turb/cubesat_qber.webp';
+import qkdTurb6 from '../assets/opt/quantum/turb/refraction_scintillation.webp';
 
-import ghzCircuit1 from '../assets/quantum/rt/for_GHZ/image.png';
-import ghzCircuit2 from '../assets/quantum/rt/for_GHZ/image copy.png';
-import ghzCircuit5 from '../assets/quantum/rt/for_GHZ/image copy 5.png';
+import ghzCircuit1 from '../assets/opt/quantum/rt/for_GHZ/image.webp';
+import ghzCircuit2 from '../assets/opt/quantum/rt/for_GHZ/image copy.webp';
+import ghzCircuit5 from '../assets/opt/quantum/rt/for_GHZ/image copy 5.webp';
 
 /**
  * Centralized category metadata.
@@ -204,15 +210,20 @@ export const portfolioData = {
     // === QUANTUM CRYPTOGRAPHY & QKD (FLAGSHIP) ===
     {
       id: 'free-space-qkd-rt',
+      featured: true,
       category: 'quantum',
       badge: 'Quantum Specialization Project',
       date: 'Nov 2026',
       startDate: '2026-11-28',
       metric: '0.5% Cross-Code Match',
+      shortTitle: 'Free-Space QKD Key-Rate Simulation',
+      summary: 'libRadtran & ARTDECO link-budget modeling for BB84, B92, and BBM92.',
       title:
         'Free-Space Quantum Communication: Estimation of Key Rates in Various QKD Protocols Using RT Codes',
       description:
         'Validated of libRadtran and ARTDECO link-budget simulations for BB84, B92, and BBM92 key rates',
+      purpose:
+        'Satellite-to-ground quantum encryption depends on photons surviving hundreds of kilometers of shifting air, moisture, and aerosols—yet most textbook links plug in a single hand-picked attenuation number. I built this study to replace guesswork with two independent radiative-transfer physics solvers and find out honestly whether atmospheric chemistry or plain beam diffraction actually sets the secret key rate on a real LEO pass.',
       tech: ['libRadtran', 'ARTDECO', 'BB84 / B92 / BBM92', 'Python', 'Qiskit'],
       github:
         'https://github.com/sandeep33999/Free-Space-Quantum-Communication--Estimation-Of-Key-Rates-In-Various-QKD-Protocols-Using-RT-Codes',
@@ -262,9 +273,14 @@ export const portfolioData = {
       date: 'Nov 2026',
       startDate: '2026-11-20',
       metric: '74° / 66° Cutoffs',
+      shortTitle: 'Atmospheric Turbulence in QKD',
+      summary: 'Monte Carlo PDT modeling comparing 30 cm satellites and 10 cm CubeSats.',
+      darkInvertCover: true,
       title: 'Effect of Atmospheric Turbulence in Quantum Key Distribution',
       description:
         'Monte Carlo PDT optical channel modeling comparing 30 cm Micius-class LEO satellites and 10 cm CubeSats under beam wandering, elliptic deformation, and fog scattering against published benchmarks.',
+      purpose:
+        'Even on a clear night, tiny pockets of atmospheric turbulence wander and stretch a laser beam until it misses a ground telescope entirely. This project asked a practical engineering question: if space agencies want affordable 10 cm CubeSat quantum nodes instead of massive Micius-class satellites, how steep is the turbulence loss penalty and at what elevation angle does the link stop producing usable keys?',
       tech: ['Elliptic-Beam Model', 'Monte Carlo PDT', 'Satellite QKD', 'Python', 'QBER'],
       github: 'https://github.com/sandeep33999',
       coverImage: qkdTurbCover,
@@ -286,9 +302,15 @@ export const portfolioData = {
       startDate: '2025-01',
       endDate: '2025-05',
       metric: '80% SVM Accuracy',
+      shortTitle: 'Real-Time Sentiment Analysis',
+      summary: 'Negation-aware TF-IDF + tuned SVM deployed with Flask.',
+      darkInvertCover: true,
+      coverFitMode: 'contain',
       title: 'Real-Time Sentiment Analysis Web App',
       description:
         'Built and benchmarked an NLP classification pipeline over 1,000+ text inputs (tokenization, lemmatization, TF-IDF), improving accuracy by 10% via tuning to reach 80% with SVM in a live Flask app.',
+      purpose:
+        'Off-the-shelf stopword lists routinely throw away tiny words like "not" and "never"—silently flipping a negative review into a positive prediction. I built this web app to learn how linguistic choices during preprocessing change real model accuracy, compare classical classifiers side by side, and turn a notebook experiment into a live service anyone can test sentence by sentence.',
       tech: ['Python', 'Flask', 'scikit-learn', 'NLTK', 'TF-IDF'],
       github: 'https://github.com/sandeep33999/Sentiment-Analysis',
       report: '#',
@@ -310,12 +332,17 @@ export const portfolioData = {
       startDate: '2025-01',
       endDate: '2025-02',
       metric: '98% CNN Accuracy',
+      shortTitle: 'Fruit & Vegetable Classification',
+      summary: 'Ensemble, MLP, and augmented CNN / ResNet50 benchmark study.',
       title: 'Fruits & Vegetable Image Classification',
       description:
         'Comparative computer vision study spanning Voting ensembles (~97%), SGD-trained MLP (~96%), and augmented deep CNN / ResNet50 architectures reaching ~98% test accuracy.',
+      purpose:
+        'When people start with image classification, it is tempting to jump straight to a heavy deep network without knowing whether simpler models would already suffice. This project tested that assumption directly—walking step by step from classical ensembles to a custom MLP and finally augmented CNN / ResNet50—to see where each extra layer of complexity genuinely earns its accuracy gain.',
       tech: ['TensorFlow', 'scikit-learn', 'ResNet50', 'SGD Optimizer', 'Data Augmentation'],
       github: 'https://github.com/sandeep33999/Image-Classification',
-      coverImage: fruitVegCover,
+      coverImageLight: fruitVegCoverLight,
+      coverImageDark: fruitVegCoverDark,
       image: fruitVegDetailImg,
       fitMode: 'contain',
       features: [
@@ -333,9 +360,14 @@ export const portfolioData = {
       date: 'Nov 2026',
       startDate: '2026-11-26',
       metric: '3-Qubit Entanglement',
+      shortTitle: 'GHZ Quantum Secret Sharing',
+      summary: 'Qiskit simulation of 3-qubit parity correlations and attack bounds.',
+      darkInvertCover: true,
       title: 'GHZ Correlations & Quantum Secret-Sharing Demonstration',
       description:
         'Circuit-level Qiskit simulation of three-qubit Greenberger–Horne–Zeilinger (GHZ) non-local parity correlations applied to threshold quantum secret sharing.',
+      purpose:
+        'In classical cryptography, splitting a secret among two teammates relies on computational assumptions; with three-qubit entanglement, nature itself enforces cooperation. I built this simulation to turn the GHZ paradox from equations on paper into an auditable quantum circuit—verifying both why neither receiver alone can cheat and how quickly an eavesdropper betrays themselves through rising parity errors.',
       tech: ['Qiskit', 'Quantum Information', 'GHZ States', 'Quantum Circuits'],
       github:
         'https://github.com/sandeep33999/GHZ-Correlations-and-a-Quantum-Secret-Sharing-Demonstration',
@@ -387,18 +419,27 @@ export const portfolioData = {
       badge: 'Clinical Tabular ML',
       date: 'Nov 2024',
       startDate: '2024-11',
-      metric: 'Clinical Risk UI',
+      metric: 'Kaggle · 5,110 Rows',
+      shortTitle: 'Stroke Risk Prediction',
+      summary: 'Supervised tabular ML on Kaggle’s imbalanced 5,110-patient clinical cohort.',
       title: 'Stroke Prediction Using Machine Learning',
       description:
-        'Supervised modeling pipeline over clinical and demographic patient datasets to estimate stroke risk, paired with an interactive evaluation interface.',
-      tech: ['Python', 'Pandas', 'scikit-learn', 'TensorFlow'],
+        'Supervised risk-screening pipeline built on the public Kaggle Stroke Prediction Dataset (fedesoriano/stroke-prediction-dataset) covering 5,110 patient records and 10 clinical/demographic predictors (12 columns total, id dropped) under severe 95.1% / 4.9% class imbalance.',
+      purpose:
+        'Medical screening datasets break naive machine learning intuition: with only 249 stroke cases among 5,110 patients, a useless model that always predicts "no stroke" still scores 95.1% accuracy. The purpose of this project was to confront real-world data flaws—missing BMI entries, skewed classes, and misleading metrics—and build a pipeline focused on catching actual high-risk patients through recall, F1, and ROC-AUC.',
+      tech: ['Python', 'Pandas', 'scikit-learn', 'TensorFlow', 'Kaggle Dataset'],
       github: 'https://github.com/sandeep33999',
       report: '#',
       coverImageLight: strokeCoverLight,
       coverImageDark: strokeCoverDark,
+      imageLight: [strokePipelineLight],
+      imageDark: [strokePipelineDark],
+      fitMode: 'contain',
       features: [
-        'Built and evaluated supervised ML models on clinical and demographic datasets to predict stroke risk.',
-        'Deployed an interactive web interface for real-time patient risk prediction and model evaluation.',
+        'Kaggle Cohort & Features (5,110 records): Drops unique patient id and models 10 clinical and demographic predictors—gender, age, hypertension, heart_disease, ever_married, work_type, Residence_type, avg_glucose_level, bmi (~201 missing values imputed), and smoking_status—against binary target stroke.',
+        'Severe Class Imbalance (95.1% vs. 4.9%): Only 249 rows represent positive stroke events versus 4,861 non-stroke rows; addresses majority-class bias using class weighting / resampling strategies rather than chasing raw accuracy.',
+        'Clinical Evaluation Metrics: Prioritizes Recall (Sensitivity), Precision, F1-score, and ROC-AUC over raw accuracy so missed positive cases are penalized explicitly.',
+        'Interactive Screening Interface: Wraps preprocessing and trained estimators inside a clean browser interface for exploring how individual clinical factors shift predicted stroke risk.',
       ],
     },
     {
@@ -407,19 +448,30 @@ export const portfolioData = {
       badge: 'First-Principles ML',
       date: '2024',
       startDate: '2024-06',
-      metric: 'NumPy Only',
+      metric: '6 Models · NumPy Only',
+      shortTitle: 'ML Models from Scratch',
+      summary: 'Linear, Logistic, SVM, PCA, Decision Tree & Random Forest implemented purely in NumPy.',
+      darkInvertCover: true,
       title: 'ML Models from Scratch',
       description:
-        'Implemented Logistic Regression (custom gradient descent) and Principal Component Analysis (covariance eigendecomposition) purely in NumPy and benchmarked against scikit-learn.',
-      tech: ['Python', 'NumPy', 'Matplotlib'],
+        'From-scratch NumPy implementations of six foundational machine learning algorithms—Linear Regression, Logistic Regression, Support Vector Machine (SVM), Principal Component Analysis (PCA), Decision Tree, and Random Forest—written without high-level ML estimators and benchmarked against scikit-learn.',
+      purpose:
+        'Calling model.fit() teaches you an API, not how learning actually happens. I wrote all six core algorithms directly in NumPy—gradients, margins, eigenvalues, split impurities, and bootstrap forests—to build permanent mathematical intuition before relying on production libraries, and to verify my own derivations directly against scikit-learn.',
+      tech: ['Python', 'NumPy', 'Matplotlib', 'Linear Algebra', 'scikit-learn'],
       github: 'https://github.com/sandeepusername/ml-from-scratch',
       report: '#',
       coverImage: mlScratchCover,
-      image: [ml1, ml2],
+      imageLight: [mlScratchNnLight],
+      imageDark: [mlScratchNnDark],
+      fitMode: 'contain',
       features: [
-        'Custom gradient descent optimization and cost convergence tracking',
-        'Covariance eigendecomposition for dimensionality reduction & visualization',
-        'Benchmarking & comparative analysis against scikit-learn implementations',
+        'Linear Regression: Closed-form Normal Equation solver and batch gradient descent optimizer minimizing Mean Squared Error (MSE), with cost-curve convergence and residual diagnostics.',
+        'Logistic Regression: Sigmoid probability mapping trained with binary cross-entropy loss via gradient descent, complete with threshold tuning and decision-boundary plots.',
+        'Support Vector Machine (SVM): Maximum-margin linear classifier optimizing regularized hinge loss via sub-gradient descent, comparing margin width across regularization strengths.',
+        'Principal Component Analysis (PCA): Mean centering, sample covariance matrix eigendecomposition, explained-variance ratio ranking, and low-dimensional projection.',
+        'Decision Tree: Recursive greedy binary splitting using Gini impurity / information gain with configurable max-depth and min-samples stopping criteria to curb overfitting.',
+        'Random Forest: Bootstrap aggregation (bagging) combining decorrelated decision trees with random feature subsampling and majority-vote / mean-prediction ensembling.',
+        'Benchmarking vs. scikit-learn: Verified numerical equivalence, runtime behavior, and test accuracy/R² parity across synthetic and standard benchmark datasets.',
       ],
     },
 
@@ -431,11 +483,19 @@ export const portfolioData = {
       date: 'Jan 2026',
       startDate: '2026-01',
       metric: 'Submitted to ACS',
+      shortTitle: 'Cascaded Silicon Photovoltaics',
+      summary: 'Co-authored ACS manuscript on heterostructure band alignment.',
+      darkInvertCover: true,
       title:
         'Rational Engineering of Cascaded Heterostructures for High-Efficiency Silicon Photovoltaics',
       authors: 'Gond, Sandeep Prasad; Tailor, Naveen Kumar',
       description:
         'Co-authored manuscript analyzing cascaded heterostructure band-alignment engineering to suppress carrier recombination and raise silicon photovoltaic conversion efficiency.',
+      purpose:
+        'Silicon solar cells already power most of today’s grid, so squeezing out extra efficiency requires solving subtle losses at the interfaces where light turns into current. This co-authored study investigates how carefully cascaded heterostructure stacks can steer electrons and holes apart cleanly before they recombine—moving practical clean-energy devices closer to their physical limits.',
+      confidentialNote:
+        'This manuscript is currently under submission with the American Chemical Society (ACS). To respect peer-review confidentiality, detailed simulation curves, raw datasets, and final quantitative results are withheld for now and will be uploaded publicly after publication.',
+      hideVisualStage: true,
       tech: ['Silicon Photovoltaics', 'Heterostructures', 'Clean Energy', 'Device Physics'],
       report: '#',
       coverImage: siliconPvCover,
@@ -452,11 +512,19 @@ export const portfolioData = {
       date: '2026',
       startDate: '2026-03',
       metric: 'Submitted to ACS',
+      shortTitle: 'Lead-Free Double-Perovskite PV',
+      summary: 'Co-authored ACS manuscript on halide tuning and interfaces.',
+      darkInvertCover: true,
       title:
         'From Halide Substitution to Interface Engineering: Understanding Lead-Free Double-Perovskite Photovoltaics',
       authors: 'Sharma, Sanskriti; Gond, Sandeep Prasad; Tailor, Naveen Kumar',
       description:
         'Co-authored study examining halide compositional tuning and charge-transport interface engineering for stable, non-toxic, lead-free double-perovskite solar cells.',
+      purpose:
+        'Conventional halide perovskites deliver remarkable solar efficiency, yet their dependence on toxic lead remains a serious barrier to large-scale adoption. This co-authored manuscript examines how swapping halides and engineering transport interfaces can make non-toxic, lead-free double-perovskite solar cells more stable and efficient for sustainable energy deployment.',
+      confidentialNote:
+        'This manuscript is currently under submission with the American Chemical Society (ACS). To respect peer-review confidentiality, experimental/simulation data, figures, and final results are withheld for now and will be shared once the manuscript is published.',
+      hideVisualStage: true,
       tech: ['Lead-Free Perovskites', 'Halide Engineering', 'Solar Cells', 'ACS'],
       report: '#',
       coverImage: perovskiteCover,
@@ -470,23 +538,312 @@ export const portfolioData = {
     // === SUPPORTING ENGINEERING & IOT ===
     {
       id: 'ecommerce-platform',
+      featured: true,
       category: 'software',
-      badge: 'Full-Stack System',
-      date: '2024',
+      badge: 'Full-Stack Production System',
+      date: '2024 – 2026',
       startDate: '2024-03',
-      metric: 'Payment Gateway Integrated',
-      title: 'E-Commerce Platform',
+      endDate: '2026-12',
+      metric: '49–61 req/s · 97% Lighter Media',
+      shortTitle: 'SARC E-Commerce',
+      summary: 'Hybrid C++17, FastAPI & MySQL commerce platform with analytics and security hardening.',
+      title: 'SARC E-Commerce',
       description:
-        'End-to-end transaction platform with payment gateway integration, real-time MySQL inventory synchronization, authentication, and automated invoicing.',
-      tech: ['C++', 'MySQL', 'JavaScript', 'Python', 'HTML', 'CSS', 'Payment Gateways'],
-      github: 'https://github.com/sandeepusername/cpp-shopping',
-      report: '#',
-      image: [ecom1, ecom2, ecom3, ecom4, ecom5, ecom6, ecom7, ecom8, ecom9],
-      features: [
-        'Integrated secure Payment Gateways for seamless checkout and order confirmation',
-        'Real-time inventory management and product stock synchronization',
-        'User authentication, billing, automated invoice generation, and revenue tracking',
-      ],
+        'Take a tour through a full-stack commerce platform pairing a compiled C++17 inventory and routing engine with FastAPI, MySQL 8.0, role-isolated cookie authentication, and a responsive monochrome storefront and operations console.',
+      purpose:
+        'Most student web stores stop at CRUD screens and skip security, performance, and data integrity. SARC E-Commerce started as a systems challenge: connect a real C++17 data-structure engine to a live relational backend, harden every login and payment path against common web attacks, measure throughput under real load, and wrap it in a storefront fast enough for everyday shoppers on any device.',
+      tech: ['C++17', 'FastAPI', 'MySQL 8.0', 'Pybind11', 'JavaScript', 'JWT & bcrypt'],
+      github: 'https://github.com/sandeep33999/Shopping_management',
+      report: 'https://github.com/sandeep33999/Shopping_management/blob/main/README.md',
+      coverImageLight: sarcStoreLight,
+      coverImageDark: sarcStoreDark,
+      imageLight: [sarcStoreLight, sarcAdminLight, sarcLoginLight, sarcMobileLight],
+      imageDark: [sarcStoreDark, sarcAdminDark, sarcLoginDark, sarcMobileDark],
+      fitMode: 'contain',
+      features: [],
+      tour: {
+        galleryStops: [
+          {
+            id: 'storefront',
+            label: 'Storefront',
+            tag: 'Discovery & Bag',
+            title: 'Editorial catalog built for fast browsing',
+            imageLight: sarcStoreLight,
+            imageDark: sarcStoreDark,
+            caption:
+              'A two-row navigation shell separates account actions and live search from category browsing, opening directly onto a counter-scrolling trending showcase reel.',
+            callouts: [
+              'Live debounced search across product names, categories, and descriptions.',
+              'Decimal-accurate discounts (-1.2%, -2.4%, -25%) and real-time stock status.',
+              'Guest bags persist locally and merge seamlessly after sign-in.',
+            ],
+            note: 'Zero frontend build step — semantic HTML, CSS custom properties, and vanilla JavaScript.',
+          },
+          {
+            id: 'admin',
+            label: 'Admin Analytics',
+            tag: 'Operations Console',
+            title: 'Five theme-reactive charts in one workspace',
+            imageLight: sarcAdminLight,
+            imageDark: sarcAdminDark,
+            caption:
+              'Behind an isolated administrator cookie sits an analytics dashboard tracking revenue velocity, category mix, stock health, customer ratings, and top performers.',
+            callouts: [
+              'Sales trend area line with instant Revenue vs. Orders toggle.',
+              'Category revenue share, stock health doughnut, and 1–5 star ratings bar.',
+              'Low-stock watchlist, product CRUD with WebP uploads, UPI brackets, and coupons.',
+            ],
+            note: 'Displayed with anonymized sample showcase metrics so no real customer records appear publicly.',
+          },
+          {
+            id: 'auth',
+            label: 'Auth & Legal',
+            tag: 'Trust Boundary',
+            title: 'Role-isolated sign-in with built-in policy controls',
+            imageLight: sarcLoginLight,
+            imageDark: sarcLoginDark,
+            caption:
+              'Customers and administrators authenticate through distinct flows with segmented Sign in / Create account tabs, clear conflict recovery, and legal consent banners.',
+            callouts: [
+              'Duplicate email registration returns 409 Conflict with a direct Sign in action.',
+              'Signing into one role immediately revokes any existing cookie from the other.',
+              'Cookie consent banner plus Privacy, Terms, and Cookie policy dialogs.',
+            ],
+            note: 'Passwords are never sent in URLs — POST JSON payloads keep credentials out of access logs.',
+          },
+          {
+            id: 'mobile',
+            label: 'Mobile Experience',
+            tag: '320px to 1920px+',
+            title: 'Responsive commerce on phones and tablets',
+            imageLight: sarcMobileLight,
+            imageDark: sarcMobileDark,
+            caption:
+              'Layouts adapt fluidly from 320px phones to wide desktops using adaptive 2/3/4-column grids, horizontally scrollable category rails, and container-query stacked tables.',
+            callouts: [
+              'Follows the operating system light/dark preference before first paint.',
+              'Touch-safe drawers, native modal dialogs, and Escape/keyboard navigation.',
+              'All catalog media compressed to lightweight WebP (~97% smaller).',
+            ],
+            note: 'Respects reduced-motion preferences across marquee reels and transitions.',
+          },
+        ],
+        metrics: [
+          { value: '49–61 req/s', label: 'Live search throughput', detail: 'Single production worker (p50 189 ms)' },
+          { value: '97%', label: 'Lighter product media', detail: '26.38 MB compressed to 0.83 MB WebP' },
+          { value: '150–300', label: 'Concurrent shoppers', detail: 'Comfortable browsing & bag capacity' },
+          { value: '162 req/s', label: 'WebP asset delivery', detail: 'Measured on 69 KB product thumbnails' },
+        ],
+        architecture: [
+          {
+            icon: 'browser',
+            title: 'Responsive Browser UI',
+            summary: 'System-adaptive monochrome storefront, split auth views, checkout flow, and five-chart admin console.',
+            stack: 'HTML5 · CSS light-dark() · Vanilla JS · Chart.js',
+          },
+          {
+            icon: 'proxy',
+            title: 'TLS Reverse Proxy',
+            summary: 'Terminates HTTPS in production so session cookies automatically activate the Secure transport flag.',
+            stack: 'HTTPS / TLS · Forwarded Headers',
+          },
+          {
+            icon: 'api',
+            title: 'FastAPI Service Layer',
+            summary: 'Enforces rate limits, CSRF origin checks, strict CSP headers, payload validation, and server-side pricing.',
+            stack: 'Python 3.10+ · FastAPI · Pydantic · slowapi',
+          },
+          {
+            icon: 'cpp',
+            title: 'Native C++17 Core',
+            summary: 'Handles in-memory AVL inventory trees, cart ops, UPI amount-bracket routing, and Dijkstra delivery paths.',
+            stack: 'C++17 · Pybind11 Compiled Extension',
+          },
+          {
+            icon: 'db',
+            title: 'Relational Persistence',
+            summary: 'Pooled ORM storage (10 base + 20 overflow connections) with idempotent startup schema and index migrations.',
+            stack: 'MySQL 8.0 · SQLAlchemy ORM · PyMySQL',
+          },
+          {
+            icon: 'media',
+            title: 'Hardened Media Pipeline',
+            summary: 'Verifies magic bytes, strips metadata/EXIF payloads, and re-encodes uploads into max-800px WebP assets.',
+            stack: 'Pillow · 5 MB Cap · Strict Allowlist',
+          },
+        ],
+        chapters: [
+          {
+            icon: 'store',
+            eyebrow: 'Shopping Flow',
+            title: 'Storefront & Discovery',
+            summary: 'Built to feel instantaneous on every viewport while keeping pricing and stock authoritative.',
+            points: [
+              'Trending-only dual-column counter-scrolling marquee that pauses on hover.',
+              'Sorting by Featured, Price (Low/High), Biggest Savings, and Highest Rated.',
+              'Product modal with full descriptions, stock-capped steppers, and verified reviews.',
+              'Automatic guest-to-account cart merge immediately after signing in.',
+            ],
+          },
+          {
+            icon: 'checkout',
+            eyebrow: 'Payments & Routing',
+            title: 'Checkout & Campus Delivery',
+            summary: 'Every total, item discount, and promo code is recomputed on the server before payment intent generation.',
+            points: [
+              'Strict UPI intent QR codes rendered inside a dark-mode-safe white frame.',
+              'Optional campus drop-off routing powered by Dijkstra shortest-path graphs.',
+              'Case-insensitive promo code validation backed by the database.',
+              'Internal receipt storage locations are completely hidden from APIs and UI.',
+            ],
+          },
+          {
+            icon: 'admin',
+            eyebrow: 'Operations',
+            title: 'Accounts & Admin Console',
+            summary: 'Dedicated tools for catalog curation, customer transparency, and sales diagnostics.',
+            points: [
+              'Order history with fulfillment mode (Pickup / Delivery) and one verified review per purchase.',
+              'Interactive 5-star accessible rating picker limited to genuinely purchased items.',
+              'Inventory manager with descriptions, decimal discounts, visibility toggle, and photo preview.',
+              'Dynamic UPI bracket routing and alphanumeric coupon rules.',
+            ],
+          },
+          {
+            icon: 'ux',
+            eyebrow: 'Craft & Accessibility',
+            title: 'Design System & Native Primitives',
+            summary: 'Clean monochrome aesthetics engineered without heavy frameworks or visual clutter.',
+            points: [
+              'Zero emojis and zero native alerts — custom 1.6px SVG icons, toasts, and modal dialogs.',
+              'Cross-tab synchronized theme preference with inline pre-paint flash prevention.',
+              'Keyboard-friendly focus trapping, Escape dismissal, and accessible live announcements.',
+              'Cookie consent banner paired with Privacy, Terms, and Cookie policy modals.',
+            ],
+          },
+        ],
+        trust: {
+          security: [
+            {
+              title: 'Salted Password Hashing',
+              detail: 'Irreversible bcrypt hashes with a 72-character input cap preventing CPU exhaustion attacks.',
+              method: 'bcrypt (cost 12)',
+            },
+            {
+              title: 'Timing-Equalized Logins',
+              detail: 'Runs a dummy hash verification for unknown accounts to block email-enumeration timing leaks.',
+              method: 'Constant-time defense',
+            },
+            {
+              title: 'Dual-Layer CSRF Defense',
+              detail: 'Combines SameSite=Lax cookies with strict Origin and Referer host checks on mutating routes.',
+              method: '403 on mismatch',
+            },
+            {
+              title: 'Per-IP Rate Limiting',
+              detail: 'Throttles sensitive endpoints: admin login 5/min, signup 8/min, login & checkout 10/min, coupons 20/min.',
+              method: 'slowapi throttles',
+            },
+            {
+              title: 'XSS, Clickjacking & CSP',
+              detail: 'Input stripping, output HTML escaping, strict CSP, nosniff, DENY framing, and no-store API headers.',
+              method: 'Hardened HTTP headers',
+            },
+            {
+              title: 'Upload & SQL Injection Guards',
+              detail: 'Parameterized ORM queries everywhere; magic-byte verification and WebP re-encoding strip hidden payloads.',
+              method: 'ORM + Pillow re-encode',
+            },
+          ],
+          authAndSessions: [
+            {
+              title: 'Strict Role-Based Cookies',
+              detail: 'Customer and administrator JWTs embed explicit role claims and live in separate HttpOnly cookies, blocking role-confusion swaps.',
+            },
+            {
+              title: 'Zero Dual-Login Overlap',
+              detail: 'Signing in as a customer revokes any admin cookie and vice versa. Requests carrying both cookies simultaneously are rejected outright.',
+            },
+            {
+              title: 'Immediate Logout Revocation',
+              detail: 'Every session token carries a unique identifier added to an in-process revocation list on sign-out to reject cookie replays.',
+            },
+            {
+              title: 'Verified Resource Ownership',
+              detail: 'Cart, order, and checkout identity derive strictly from the verified token subject. Reviews require an exact matching order and item purchased by that user.',
+            },
+            {
+              title: 'Canonical Email Uniqueness',
+              detail: 'Lowercases, trims, validates, checks case/whitespace-insensitive uniqueness, and returns 409 Conflict with a direct Sign in prompt.',
+            },
+            {
+              title: 'Transparent Cart Hydration',
+              detail: 'Valid cookies gracefully recreate an empty in-memory cart session after restarts instead of forcing sudden logouts.',
+            },
+          ],
+          cryptoTruth: [
+            {
+              layer: 'User Passwords',
+              kind: 'One-way hash (irreversible)',
+              detail: 'Stored as salted bcrypt hashes. Neither administrators nor the database can recover plaintext passwords.',
+            },
+            {
+              layer: 'Session Tokens (JWT)',
+              kind: 'Signed (not encrypted)',
+              detail: 'Signed with HMAC-SHA256 using a 48-byte secret so claims cannot be forged. Payloads are Base64URL-encoded and hidden from JavaScript via HttpOnly.',
+            },
+            {
+              layer: 'Network Traffic',
+              kind: 'TLS / HTTPS encryption',
+              detail: 'Behind a TLS proxy, credentials, emails, cookies, and API payloads are encrypted in transit and Secure cookie flags engage automatically.',
+            },
+            {
+              layer: 'Database & Local Storage',
+              kind: 'Host-level permissions',
+              detail: 'Operational rows and local backups are not application-layer encrypted at rest; access is guarded by DB credentials and restricted OS permissions (0600/0700).',
+            },
+          ],
+          privacyGuards: [
+            'Public product reviews display masked reviewer names instead of email addresses.',
+            'Public trending endpoints return catalog metadata only — sales volume and revenue stay admin-only.',
+            'Interactive API explorer schemas and raw stack traces are disabled in production.',
+            'Environment secrets, database backups, logs, and local receipt data are strictly excluded from source control.',
+          ],
+        },
+        benchmarkMeta:
+          'Measured live against the production-mode server (no auto-reload) on a 16-core, 15 GB RAM host running MySQL 8.0.46 (max_connections = 151, pool 10 + 20 overflow).',
+        benchmarks: [
+          { label: 'WebP Media Delivery', context: '69 KB · concurrency 20', throughput: '161.9 req/s', p50: '124 ms', p95: '159 ms', pct: 100 },
+          { label: 'Catalog Search (peak)', context: 'concurrency 30', throughput: '61.0 req/s', p50: '483 ms', p95: '599 ms', pct: 38 },
+          { label: 'Catalog Search (steady)', context: 'concurrency 10', throughput: '49.3 req/s', p50: '189 ms', p95: '334 ms', pct: 30 },
+          { label: 'Trending Feed', context: 'concurrency 15', throughput: '41.2 req/s', p50: '367 ms', p95: '455 ms', pct: 25 },
+          { label: 'bcrypt Auth Check', context: 'CPU-bound · concurrency 1', throughput: '~3.3 / s', p50: '300 ms', p95: '', pct: 6 },
+        ],
+        limitations: [
+          'In-memory carts and C++ inventory trees currently constrain deployment to a single worker process.',
+          'Logout revocation lists and rate-limit counters reset on server restart.',
+          'Synchronous bcrypt runs on async login routes, capping burst login speed near ~3/sec.',
+          'Catalog reads hit MySQL without a short-TTL cache layer yet.',
+          'UPI checkout records orders without automated bank/PSP webhook confirmation.',
+          'No email verification, forgot-password flow, or encryption at rest yet.',
+        ],
+        scalability: [
+          'Offload bcrypt verification to a thread pool so login bursts never stall sibling requests.',
+          'Add a 10–30s catalog and review cache invalidated on edits (projected 50 → 500+ req/s).',
+          'Serve static WebP imagery directly from the reverse proxy with immutable cache headers.',
+          'Move carts, token revocation, and rate limits to Redis to unlock multi-worker scaling.',
+          'Tune database buffer pool memory and add automated off-site encrypted backup rotation.',
+          'Containerize the full stack with automated unit and end-to-end browser testing.',
+        ],
+        futureScope: [
+          'OTP / signed-link email verification and self-service password reset.',
+          'Signed payment gateway webhooks with idempotency keys and pending states.',
+          'Full order lifecycle tracking from placement through delivery confirmation.',
+          'Checkout stock reservation locks to prevent last-unit race conditions.',
+          'Granular staff/owner/analyst roles with immutable audit trails.',
+          'Fuzzy typo-tolerant search, wishlists, on-demand PDF invoices, and installable PWA mode.',
+        ],
+      },
     },
     {
       id: 'earthquake-detector',
@@ -494,18 +851,27 @@ export const portfolioData = {
       badge: 'Embedded Systems & IoT',
       date: '2024',
       startDate: '2024-01',
-      metric: 'Real-Time Trigger',
+      metric: 'CoAP · Real-Time Alert',
+      shortTitle: 'IoT Earthquake Detector',
+      summary: 'MEMS accelerometer & NodeMCU node streaming CoAP seismic alerts to Blynk IoT.',
       title: 'Earthquake Detector',
       description:
-        'IoT seismic early-warning prototype on Arduino and NodeMCU with threshold filtering, local alarms, and instant mobile alerts via Blynk.',
-      tech: ['Arduino', 'NodeMCU', 'Blynk', 'C++'],
+        'Real-time IoT seismic early-warning system built around triaxial MEMS accelerometers, NodeMCU (ESP8266), lightweight CoAP UDP messaging, and live alerting inside the Blynk IoT App.',
+      purpose:
+        'During an earthquake, even a few seconds of warning before peak ground shaking arrives can give people time to protect themselves. I built this prototype to explore how an inexpensive edge sensor node—using local threshold filtering and low-overhead CoAP packets instead of heavy HTTP polling—can detect sudden triaxial tremor spikes and deliver immediate mobile alerts.',
+      tech: ['CoAP', 'NodeMCU', 'Blynk IoT App', 'Accelerometers', 'Arduino', 'C++'],
       github: 'https://github.com/sandeepusername/earthquake-detector',
       report: '#',
-      coverImage: earthquakeCover,
+      coverImageLight: earthquakeCoverLight,
+      coverImageDark: earthquakeCoverDark,
+      imageLight: [earthquakeCoverLight],
+      imageDark: [earthquakeCoverDark],
+      fitMode: 'contain',
       features: [
-        'Real-time triaxial seismic vibration sensing & threshold filtering',
-        'Instant push mobile alerts dispatched via Blynk Cloud over Wi-Fi',
-        'Low-latency hardware interrupt handling with visual & buzzer warning states',
+        'Triaxial MEMS Accelerometer Sensing: Continuously samples X/Y/Z ground acceleration to distinguish sharp P-wave and S-wave seismic bursts from ambient floor vibration.',
+        'NodeMCU Edge Processing: Runs lightweight threshold filtering and debouncing directly on ESP8266 hardware to minimize false alarms and trigger immediate local buzzer/beacon warnings.',
+        'CoAP Lightweight Telemetry: Streams compact event payloads over CoAP (UDP port 5683) instead of verbose HTTP overhead, lowering bandwidth and power consumption for IoT alert nodes.',
+        'Blynk IoT App Alerts: Dispatches instant push notifications and live acceleration telemetry dashboards straight to mobile devices when sustained tremor thresholds are exceeded.',
       ],
     },
   ],

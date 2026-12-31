@@ -1,8 +1,9 @@
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig } from 'framer-motion';
 import { FiChevronRight } from 'react-icons/fi';
 import Sidebar from './components/Sidebar';
+import ThemeAtmosphere from './components/ThemeAtmosphere';
 import ProjectDetail from './components/ProjectDetail';
 import Profile from './components/Profile';
 import Categories from './components/Categories';
@@ -12,6 +13,8 @@ import Footer from './components/Footer';
 import { portfolioData } from './data/portfolioData';
 import { getEnabledHomeSections } from './data/sections';
 import { useTheme } from './hooks/useTheme';
+
+const SCROLL_STORAGE_KEY = 'portfolio_home_scroll_y';
 
 const parseRouteFromHash = () => {
   const hash = window.location.hash || '';
@@ -33,10 +36,33 @@ const parseRouteFromHash = () => {
   return { view: 'home', projectId: null };
 };
 
+const readStoredScroll = () => {
+  try {
+    const raw = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    const val = raw ? Number(raw) : 0;
+    return Number.isFinite(val) && val >= 0 ? val : 0;
+  } catch {
+    return 0;
+  }
+};
+
+const saveStoredScroll = (y) => {
+  try {
+    sessionStorage.setItem(SCROLL_STORAGE_KEY, String(Math.max(0, Math.round(y))));
+  } catch {
+    // ignore storage errors
+  }
+};
+
 function App() {
   const [route, setRoute] = useState(() => parseRouteFromHash());
   const homeSections = useMemo(() => getEnabledHomeSections(), []);
   const { mode: themeMode, setMode: setThemeMode, cycleMode: cycleTheme } = useTheme();
+
+  // Preserve exact scroll position when opening a project card and returning back
+  const homeScrollYRef = useRef(readStoredScroll());
+  const restoreHomeScrollRef = useRef(false);
+  const currentViewRef = useRef(parseRouteFromHash().view);
 
   useEffect(() => {
     if ('scrollRestoration' in history) {
@@ -47,7 +73,19 @@ function App() {
     }
 
     const handleRouteSync = () => {
-      setRoute(parseRouteFromHash());
+      const next = parseRouteFromHash();
+      const prevView = currentViewRef.current;
+      currentViewRef.current = next.view;
+
+      if (next.view === 'home' && prevView === 'project') {
+        // Browser Back from project detail: restore exact saved scroll position
+        restoreHomeScrollRef.current = true;
+        setRoute(next);
+        return;
+      }
+
+      restoreHomeScrollRef.current = false;
+      setRoute(next);
       window.scrollTo(0, 0);
     };
 
@@ -70,6 +108,35 @@ function App() {
       ? route.view
       : 'home';
 
+  useEffect(() => {
+    currentViewRef.current = activeView;
+  }, [activeView]);
+
+  // Restore saved home scroll position after React commits the Home archive
+  useEffect(() => {
+    if (activeView !== 'home' || !restoreHomeScrollRef.current) return undefined;
+    const targetY = homeScrollYRef.current || readStoredScroll();
+    restoreHomeScrollRef.current = false;
+
+    let raf1 = null;
+    let raf2 = null;
+    const apply = () => {
+      window.scrollTo({ top: targetY, behavior: 'instant' });
+    };
+
+    raf1 = requestAnimationFrame(() => {
+      apply();
+      raf2 = requestAnimationFrame(apply);
+    });
+    const timer = setTimeout(apply, 90);
+
+    return () => {
+      if (raf1) cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+      clearTimeout(timer);
+    };
+  }, [activeView]);
+
   const runTransition = (updateFn, afterFn) => {
     if (document.startViewTransition) {
       const transition = document.startViewTransition(updateFn);
@@ -80,16 +147,29 @@ function App() {
     }
   };
 
-  const navigateTo = (target) => {
+  const navigateTo = (target, options = {}) => {
     if (target === 'home') {
+      const shouldRestore = Boolean(options.restoreScroll);
+      if (shouldRestore) {
+        restoreHomeScrollRef.current = true;
+      } else {
+        restoreHomeScrollRef.current = false;
+      }
+
       runTransition(
         () => {
           flushSync(() => {
             window.history.pushState(null, '', window.location.pathname + window.location.search);
+            currentViewRef.current = 'home';
             setRoute({ view: 'home', projectId: null });
           });
         },
-        () => window.scrollTo({ top: 0, behavior: 'smooth' })
+        shouldRestore
+          ? () => {
+              const targetY = homeScrollYRef.current || readStoredScroll();
+              window.scrollTo({ top: targetY, behavior: 'instant' });
+            }
+          : () => window.scrollTo({ top: 0, behavior: 'smooth' })
       );
       return;
     }
@@ -104,10 +184,12 @@ function App() {
     const nextHash = hashMap[target];
     if (!nextHash) return;
 
+    restoreHomeScrollRef.current = false;
     runTransition(
       () => {
         flushSync(() => {
           window.location.hash = nextHash;
+          currentViewRef.current = target;
           setRoute({ view: target, projectId: null });
         });
       },
@@ -120,15 +202,24 @@ function App() {
   };
 
   const openProjectPage = (projectId) => {
+    // Capture scroll offset while leaving the home page
+    if (currentViewRef.current === 'home') {
+      const currentY = window.scrollY;
+      homeScrollYRef.current = currentY;
+      saveStoredScroll(currentY);
+    }
+
+    restoreHomeScrollRef.current = false;
     runTransition(
       () => {
         flushSync(() => {
           window.location.hash = `#/project/${projectId}`;
+          currentViewRef.current = 'project';
           setRoute({ view: 'project', projectId });
         });
       },
       () => {
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' });
         document.getElementById('detail-heading')?.focus();
       }
     );
@@ -141,7 +232,7 @@ function App() {
     profile: [{ label: 'Home', target: 'home' }, { label: 'Profile' }],
     contact: [{ label: 'Home', target: 'home' }, { label: 'Contact' }],
     project: [
-      { label: 'Home', target: 'home' },
+      { label: 'Home', target: 'home', restore: true },
       { label: 'Categories', target: 'categories' },
       {
         label:
@@ -162,7 +253,10 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text-main)] font-sans selection:bg-blue-500/20 selection:text-[var(--color-accent)]">
+      <div className="relative min-h-screen bg-[var(--color-bg)] text-[var(--color-text-main)] font-sans selection:bg-sky-500/25 selection:text-[var(--color-text-main)]">
+        {/* Atmospheric depth layer + scroll progress rail */}
+        <ThemeAtmosphere />
+
         {/* Desktop Fixed Left Sidebar + Mobile Top Bar with Three-Dots Drawer */}
         <Sidebar
           activeView={activeView}
@@ -174,12 +268,12 @@ function App() {
         />
 
         {/* Main Content Column */}
-        <div className="lg:pl-[264px] min-h-screen flex flex-col">
-          <div className="w-full max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 lg:pt-8 flex-1 flex flex-col">
-            {/* Editorial Breadcrumb Row (matching reference layout) */}
+        <div className="relative z-10 lg:pl-[264px] min-h-screen flex flex-col">
+          <div className="w-full max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-10 pt-6 lg:pt-9 flex-1 flex flex-col">
+            {/* Editorial Breadcrumb Row */}
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center flex-wrap gap-1.5 text-[13px] mb-6 pb-3.5 border-b border-[var(--color-border)]"
+              className="flex items-center flex-wrap gap-1.5 text-[0.9rem] mb-6 pb-3.5 border-b border-[var(--color-border)]"
             >
               {breadcrumbs.map((crumb, idx) => {
                 const isLast = idx === breadcrumbs.length - 1;
@@ -191,8 +285,8 @@ function App() {
                     {crumb.target && !isLast ? (
                       <button
                         type="button"
-                        onClick={() => navigateTo(crumb.target)}
-                        className="font-medium text-[var(--color-accent)] hover:underline cursor-pointer"
+                        onClick={() => navigateTo(crumb.target, { restoreScroll: Boolean(crumb.restore) })}
+                        className="font-medium text-[var(--color-text-main)] dark:text-[var(--accent-sky)] hover:underline cursor-pointer"
                       >
                         {crumb.label}
                       </button>
@@ -217,7 +311,7 @@ function App() {
               {activeView === 'project' && selectedProject ? (
                 <ProjectDetail
                   project={selectedProject}
-                  onBack={() => navigateTo('home')}
+                  onBack={() => navigateTo('home', { restoreScroll: true })}
                   onSelectProject={openProjectPage}
                 />
               ) : activeView === 'profile' ? (
@@ -236,6 +330,7 @@ function App() {
                       <SectionComponent
                         key={section.id}
                         onSelectProject={openProjectPage}
+                        onNavigate={navigateTo}
                       />
                     );
                   })}

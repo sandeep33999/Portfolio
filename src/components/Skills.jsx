@@ -96,9 +96,9 @@ const MarqueeRow = ({ items, reverse = false }) => {
           return (
             <div
               key={`${skill}-${i}`}
-              className="flex-none inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl panel-surface text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors"
+              className="flex-none inline-flex items-center gap-2 px-4 py-2 rounded-xl panel-surface text-[0.95rem] font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-main)] transition-colors"
             >
-              {Icon && <Icon size={14} className="text-[var(--color-accent)] shrink-0" />}
+              {Icon && <Icon size={16} className="text-[var(--color-text-main)] dark:text-[var(--accent-sky)] shrink-0" />}
               <span>{skill}</span>
             </div>
           );
@@ -122,9 +122,9 @@ const SkillGroupCard = ({ group, index, className = '' }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={{ opacity: 1, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.04 }}
       transition={{ duration: 0.35, delay: index * 0.04 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
@@ -141,24 +141,24 @@ const SkillGroupCard = ({ group, index, className = '' }) => {
 
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-2 mb-4">
-          <h3 className="text-[15.5px] font-bold text-[var(--color-text-main)]">{group.title}</h3>
-          <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded-md bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]">
+          <h3 className="text-[1.16rem] font-bold text-[var(--color-text-main)]">{group.title}</h3>
+          <span className="font-mono text-[0.84rem] font-medium px-2.5 py-0.5 rounded-md bg-[var(--color-surface-alt)] text-[var(--color-text-muted)] border border-[var(--color-border)]">
             {group.skills.length}
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {group.skills.map((skill) => {
             const Icon = SKILL_ICONS[skill];
             return (
               <div
                 key={skill}
-                className="group/chip inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[13px] font-medium text-[var(--color-text-main)] transition-colors cursor-default"
+                className="group/chip inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[var(--color-surface-alt)] hover:bg-[var(--color-surface-hover)] border border-[var(--color-border)] text-[0.95rem] font-medium text-[var(--color-text-main)] transition-colors cursor-default"
               >
                 {Icon && (
                   <Icon
-                    size={13}
-                    className="text-[var(--color-text-muted)] group-hover/chip:text-[var(--color-accent)] transition-colors shrink-0"
+                    size={16}
+                    className="text-[var(--color-text-muted)] group-hover/chip:text-[var(--accent-sky)] transition-colors shrink-0"
                   />
                 )}
                 <span>{skill}</span>
@@ -191,9 +191,9 @@ const Skills = () => {
       className="py-10 w-full min-w-0 overflow-hidden border-t border-[var(--color-border)]"
     >
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: true, amount: 0.04 }}
         transition={{ duration: 0.35 }}
         className="w-full min-w-0"
       >

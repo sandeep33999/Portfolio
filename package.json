@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "optimize:images": "python3 scripts/optimize_images.py",
+    "prebuild": "python3 scripts/optimize_images.py",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
