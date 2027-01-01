@@ -553,8 +553,8 @@ export const portfolioData = {
       purpose:
         'Most student web stores stop at CRUD screens and skip security, performance, and data integrity. SARC E-Commerce started as a systems challenge: connect a real C++17 data-structure engine to a live relational backend, harden every login and payment path against common web attacks, measure throughput under real load, and wrap it in a storefront fast enough for everyday shoppers on any device.',
       tech: ['C++17', 'FastAPI', 'MySQL 8.0', 'Pybind11', 'JavaScript', 'JWT & bcrypt'],
-      github: 'https://github.com/sandeep33999/Shopping_management',
-      report: 'https://github.com/sandeep33999/Shopping_management/blob/main/README.md',
+      github: 'https://github.com/sandeep33999/SARC-E-Commerce',
+      report: 'https://github.com/sandeep33999/SARC-E-Commerce/blob/main/README.md',
       coverImageLight: sarcStoreLight,
       coverImageDark: sarcStoreDark,
       imageLight: [sarcStoreLight, sarcAdminLight, sarcLoginLight, sarcMobileLight],
