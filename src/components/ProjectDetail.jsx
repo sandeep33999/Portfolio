@@ -226,6 +226,80 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
 
   const furtherReading = getRelatedProjects(project, allProjects, 3);
 
+  const purposeAndAcknowledgments = (
+    <>
+      {project.purpose && (
+        <section
+          aria-label="Purpose of this project"
+          className="border-l-2 border-[var(--accent-sky)] pl-5 sm:pl-6 py-1 space-y-2"
+        >
+          <h2 className="font-mono text-[0.82rem] uppercase tracking-[0.14em] font-semibold text-[var(--accent-sky)]">
+            Purpose
+          </h2>
+          <p className="text-[1.08rem] sm:text-[1.15rem] leading-[1.8] text-[var(--color-text-secondary)] max-w-[72ch]">
+            {project.purpose}
+          </p>
+        </section>
+      )}
+
+      {project.acknowledgments && (
+        <section
+          aria-labelledby="acknowledgments-heading"
+          className="border-l-2 border-[var(--accent-violet)] pl-5 sm:pl-6 py-1 space-y-3"
+        >
+          <h2
+            id="acknowledgments-heading"
+            className="font-mono text-[0.82rem] uppercase tracking-[0.14em] font-semibold text-[var(--accent-violet)]"
+          >
+            Acknowledgments
+          </h2>
+          {project.acknowledgments.summary && (
+            <p className="text-[1.02rem] sm:text-[1.08rem] leading-[1.72] text-[var(--color-text-muted)] max-w-[72ch]">
+              {project.acknowledgments.summary}
+            </p>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 max-w-[72ch]">
+            {project.acknowledgments.contributors?.length > 0 && (
+              <div className="space-y-1.5">
+                <h3 className="text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-dim)]">
+                  Contributors
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {project.acknowledgments.contributors.map((person) => (
+                    <li
+                      key={person.name}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.9rem] font-medium bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border)]"
+                    >
+                      <span>{person.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {project.acknowledgments.aiTools?.length > 0 && (
+              <div className="space-y-1.5">
+                <h3 className="text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-dim)]">
+                  Theme Design Assistance (AI Tools)
+                </h3>
+                <ul className="flex flex-wrap gap-2">
+                  {project.acknowledgments.aiTools.map((tool) => (
+                    <li
+                      key={tool.name}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[0.84rem] font-medium bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
+                    >
+                      <span>{tool.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+    </>
+  );
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return undefined;
@@ -314,15 +388,19 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
               </span>
             )}
 
-            <span className="text-[var(--color-text-dim)]">·</span>
-            <span>{project.badge}</span>
-
-            {project.metric && (
+            {!project.hideDetailMeta && (
               <>
                 <span className="text-[var(--color-text-dim)]">·</span>
-                <span className="font-mono font-medium text-[var(--accent-indigo)]">
-                  {project.metric}
-                </span>
+                <span>{project.badge}</span>
+
+                {project.metric && (
+                  <>
+                    <span className="text-[var(--color-text-dim)]">·</span>
+                    <span className="font-mono font-medium text-[var(--accent-indigo)]">
+                      {project.metric}
+                    </span>
+                  </>
+                )}
               </>
             )}
           </div>
@@ -341,60 +419,10 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
             </p>
           )}
 
-          <p className="text-[1.12rem] sm:text-[1.22rem] text-[var(--color-text-muted)] leading-[1.76] max-w-[70ch]">
-            {project.description}
-          </p>
-
-          {project.tour && (
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="font-mono text-[0.88rem] font-medium px-3.5 py-1.5 rounded-full bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
-                  >
-                    <FiGithub size={15} />
-                    <span>Source Code</span>
-                  </a>
-                )}
-                {project.report && (
-                  <a
-                    href={project.report}
-                    target={project.report === '#' ? undefined : '_blank'}
-                    rel={project.report === '#' ? undefined : 'noopener noreferrer'}
-                    onClick={handleReportClick}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-main)] transition-colors"
-                  >
-                    <FiFileText size={15} />
-                    <span>Full Documentation</span>
-                  </a>
-                )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
-                  >
-                    <FiExternalLink size={15} />
-                    <span>Live Preview</span>
-                  </a>
-                )}
-              </div>
-            </div>
+          {!project.hideDetailDescription && (
+            <p className="text-[1.12rem] sm:text-[1.22rem] text-[var(--color-text-muted)] leading-[1.76] max-w-[70ch]">
+              {project.description}
+            </p>
           )}
         </div>
 
@@ -529,19 +557,65 @@ const ProjectDetail = ({ project, onBack, onSelectProject }) => {
           </div>
         )}
 
-        {/* Purpose / Storytelling Section (shown across all projects) */}
-        {project.purpose && (
-          <section
-            aria-label="Purpose of this project"
-            className="border-l-2 border-[var(--accent-sky)] pl-5 sm:pl-6 py-1 space-y-2"
-          >
-            <h2 className="font-mono text-[0.82rem] uppercase tracking-[0.14em] font-semibold text-[var(--accent-sky)]">
-              Purpose
-            </h2>
-            <p className="text-[1.08rem] sm:text-[1.15rem] leading-[1.8] text-[var(--color-text-secondary)] max-w-[72ch]">
-              {project.purpose}
-            </p>
-          </section>
+        {/* Purpose & Acknowledgments (paired with right-side tech/actions column for tour projects) */}
+        {project.tour ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-8 space-y-8">
+              {purposeAndAcknowledgments}
+            </div>
+
+            <aside className="lg:col-span-4 space-y-5 lg:pl-8 lg:border-l lg:border-[var(--color-border)]">
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span
+                    key={t}
+                    className="font-mono text-[0.88rem] font-medium px-3.5 py-1.5 rounded-full bg-[var(--color-surface-alt)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-5 border-t border-[var(--color-border)] flex flex-wrap items-center gap-2.5">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
+                  >
+                    <FiGithub size={15} />
+                    <span>Source Code</span>
+                  </a>
+                )}
+                {project.report && (
+                  <a
+                    href={project.report}
+                    target={project.report === '#' ? undefined : '_blank'}
+                    rel={project.report === '#' ? undefined : 'noopener noreferrer'}
+                    onClick={handleReportClick}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-surface-alt)] text-[var(--color-text-main)] border border-[var(--color-border-strong)] hover:border-[var(--color-text-main)] transition-colors"
+                  >
+                    <FiFileText size={15} />
+                    <span>Full Documentation</span>
+                  </a>
+                )}
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-[0.875rem] font-semibold bg-[var(--color-text-main)] text-[var(--color-bg)] hover:opacity-85 transition-opacity"
+                  >
+                    <FiExternalLink size={15} />
+                    <span>Live Preview</span>
+                  </a>
+                )}
+              </div>
+            </aside>
+          </div>
+        ) : (
+          purposeAndAcknowledgments
         )}
 
         {/* Highlights & Tech Stack (hidden when guided tour handles storytelling) */}

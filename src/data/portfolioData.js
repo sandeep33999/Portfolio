@@ -552,6 +552,19 @@ export const portfolioData = {
         'Take a tour through a full-stack commerce platform pairing a compiled C++17 inventory and routing engine with FastAPI, MySQL 8.0, role-isolated cookie authentication, and a responsive monochrome storefront and operations console.',
       purpose:
         'Most student web stores stop at CRUD screens and skip security, performance, and data integrity. SARC E-Commerce started as a systems challenge: connect a real C++17 data-structure engine to a live relational backend, harden every login and payment path against common web attacks, measure throughput under real load, and wrap it in a storefront fast enough for everyday shoppers on any device.',
+      acknowledgments: {
+        summary:
+          'Grateful to the contributors who collaborated on building SARC E-Commerce, and to the AI tools that helped design its visual theme.',
+        contributors: [
+          { name: 'Amit', role: 'Contributor' },
+          { name: 'Ram', role: 'Contributor' },
+          { name: 'Chirag', role: 'Contributor' },
+        ],
+        aiTools: [
+          { name: 'Claude Code', role: 'Theme design assistance' },
+          { name: 'Gemini', role: 'Theme design assistance' },
+        ],
+      },
       tech: ['C++17', 'FastAPI', 'MySQL 8.0', 'Pybind11', 'JavaScript', 'JWT & bcrypt'],
       github: 'https://github.com/sandeep33999/SARC-E-Commerce',
       report: 'https://github.com/sandeep33999/SARC-E-Commerce/blob/main/README.md',
@@ -560,6 +573,8 @@ export const portfolioData = {
       imageLight: [sarcStoreLight, sarcAdminLight, sarcLoginLight, sarcMobileLight],
       imageDark: [sarcStoreDark, sarcAdminDark, sarcLoginDark, sarcMobileDark],
       fitMode: 'contain',
+      hideDetailMeta: true,
+      hideDetailDescription: true,
       features: [],
       tour: {
         galleryStops: [
@@ -920,14 +935,14 @@ export const portfolioData = {
       degree: 'Senior Secondary (Class XII)',
       institution: 'UPMSP',
       duration: '2022',
-      highlight: '76.4%',
+      highlight: '76.40%',
     },
     {
       id: 'upmsp-10',
       degree: 'Secondary (Class X)',
       institution: 'UPMSP',
       duration: '2020',
-      highlight: '82.4%',
+      highlight: '82.66%',
     },
   ],
 

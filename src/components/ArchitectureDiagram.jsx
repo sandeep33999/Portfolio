@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { FiRefreshCw, FiZoomIn, FiZoomOut } from 'react-icons/fi';
+import InteractiveRepoDiagram from './InteractiveRepoDiagram';
 
 const TONE_VARS = {
   blue: {
@@ -71,6 +72,13 @@ const buildRoundedOrthogonalPath = (points, radius = 10) => {
  * tactile elevated nodes, color-tinted section containers, and GitHub file links.
  */
 const ArchitectureDiagram = ({ diagram }) => {
+  if (diagram?.style === 'carved') {
+    return <InteractiveRepoDiagram diagram={diagram} />;
+  }
+  return <ClassicArchitectureDiagram diagram={diagram} />;
+};
+
+const ClassicArchitectureDiagram = ({ diagram }) => {
   const [hoveredNodeId, setHoveredNodeId] = useState(null);
   const [zoom, setZoom] = useState(1);
 
