@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Kaggle Stroke Prediction ML Pipeline">
+  <defs>
+    <pattern id="st-grid-l" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17,22,34,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+  <rect width="1200" height="620" fill="url(#st-grid-l)"/>
+
+  <!-- Header -->
+  <text x="64" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" letter-spacing="1.6" fill="#0b3a53">CLINICAL SCREENING PIPELINE · KAGGLE DATASET</text>
+  <text x="64" y="102" font-family="Manrope, system-ui, sans-serif" font-size="28" font-weight="700" fill="#111622">Stroke Risk Classification Workflow</text>
+
+  <!-- Connecting arrows -->
+  <g stroke="#1a2c5b" stroke-opacity="0.45" stroke-width="2" fill="none">
+    <line x1="252" y1="226" x2="286" y2="226"/>
+    <polyline points="278,220 286,226 278,232"/>
+    <line x1="474" y1="226" x2="508" y2="226"/>
+    <polyline points="500,220 508,226 500,232"/>
+    <line x1="696" y1="226" x2="730" y2="226"/>
+    <polyline points="722,220 730,226 722,232"/>
+    <line x1="918" y1="226" x2="952" y2="226"/>
+    <polyline points="944,220 952,226 944,232"/>
+  </g>
+
+  <!-- Stage 1 -->
+  <rect x="64" y="150" width="188" height="152" rx="16" fill="#f5f7fb" stroke="#0b3a53" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="84" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#0b3a53" font-weight="600">DATA COHORT</text>
+  <text x="84" y="212" font-family="Manrope, system-ui, sans-serif" font-size="19" font-weight="700" fill="#111622">5,110 Rows</text>
+  <text x="84" y="240" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">10 predictors + target</text>
+  <text x="84" y="260" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">(12 cols, id dropped)</text>
+  <text x="84" y="284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#4f1c2d">~201 BMI nulls</text>
+
+  <!-- Stage 2 -->
+  <rect x="286" y="150" width="188" height="152" rx="16" fill="#f5f6fb" stroke="#1a2c5b" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="306" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1a2c5b" font-weight="600">PREPROCESS</text>
+  <text x="306" y="212" font-family="Manrope, system-ui, sans-serif" font-size="19" font-weight="700" fill="#111622">Clean &amp; Encode</text>
+  <text x="306" y="240" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">Impute missing BMI,</text>
+  <text x="306" y="260" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">one-hot encode text,</text>
+  <text x="306" y="280" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">scale numeric columns</text>
+
+  <!-- Stage 3 -->
+  <rect x="508" y="150" width="188" height="152" rx="16" fill="#f7f5fb" stroke="#2d1f4d" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="528" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#2d1f4d" font-weight="600">IMBALANCE</text>
+  <text x="528" y="212" font-family="Manrope, system-ui, sans-serif" font-size="19" font-weight="700" fill="#111622">Re-Weight Class</text>
+  <text x="528" y="240" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">Prevent majority-class</text>
+  <text x="528" y="260" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">collapse via class</text>
+  <text x="528" y="280" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">weights &amp; resampling</text>
+
+  <!-- Stage 4 -->
+  <rect x="730" y="150" width="188" height="152" rx="16" fill="#f5f6fb" stroke="#1a2c5b" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="750" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#1a2c5b" font-weight="600">EVALUATION</text>
+  <text x="750" y="212" font-family="Manrope, system-ui, sans-serif" font-size="19" font-weight="700" fill="#111622">Beyond Accuracy</text>
+  <text x="750" y="240" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">Track Recall, Precision,</text>
+  <text x="750" y="260" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">F1-score &amp; ROC-AUC</text>
+  <text x="750" y="280" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">on minority stroke class</text>
+
+  <!-- Stage 5 -->
+  <rect x="952" y="150" width="184" height="152" rx="16" fill="#faf4f6" stroke="#4f1c2d" stroke-opacity="0.36" stroke-width="1.5"/>
+  <text x="972" y="182" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#4f1c2d" font-weight="600">INFERENCE UI</text>
+  <text x="972" y="212" font-family="Manrope, system-ui, sans-serif" font-size="19" font-weight="700" fill="#111622">Risk Estimate</text>
+  <text x="972" y="240" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">Real-time patient</text>
+  <text x="972" y="260" font-family="Manrope, system-ui, sans-serif" font-size="13.5" fill="#404759">risk screening input</text>
+  <text x="972" y="280" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" fill="#4f1c2d">P(stroke = 1 | x)</text>
+
+  <!-- Class imbalance visual bar -->
+  <rect x="64" y="346" width="1072" height="132" rx="16" fill="#f6f7fa" stroke="rgba(18,25,44,0.12)" stroke-width="1.2"/>
+  <text x="92" y="382" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#111622">TARGET CLASS DISTRIBUTION (WHY RAW ACCURACY MISLEADS)</text>
+  <text x="1108" y="382" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#404759">n = 5,110</text>
+
+  <!-- Stacked bar: 95.1% vs 4.9% of 1016px -->
+  <rect x="92" y="402" width="966" height="30" rx="8" fill="#1a2c5b"/>
+  <rect x="1058" y="402" width="50" height="30" rx="6" fill="#4f1c2d"/>
+  <text x="108" y="422" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" fill="#ffffff" font-weight="600">Non-Stroke (0) · 4,861 patients · 95.1%</text>
+  <text x="1108" y="456" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="#4f1c2d" font-weight="600">Stroke (1) · 249 patients · 4.9%</text>
+  <text x="92" y="456" font-family="Manrope, system-ui, sans-serif" font-size="13" fill="#404759">A trivial all-zero classifier scores 95.1% accuracy with 0% clinical recall.</text>
+
+  <!-- Feature list strip -->
+  <text x="64" y="528" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="600" letter-spacing="1.1" fill="#2d1f4d">INPUT FEATURES</text>
+  <text x="64" y="558" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" fill="#22293a">
+    gender · age · hypertension · heart_disease · ever_married · work_type · Residence_type · avg_glucose_level · bmi · smoking_status
+  </text>
+  <text x="64" y="586" font-family="Manrope, system-ui, sans-serif" font-size="13" fill="#5d6477">Source: Kaggle Stroke Prediction Dataset (fedesoriano/stroke-prediction-dataset)</text>
+</svg>

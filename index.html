@@ -2,12 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07080a" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var override = localStorage.getItem('portfolio-theme-override');
+          var mode = override === 'light' || override === 'dark' ? override : 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = mode === 'system' ? 'light dark' : mode;
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/Portfolio/favicon.svg" />
     <link rel="apple-touch-icon" href="/Portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Sandeep Prasad Gond — Software Developer, ML & Quantum Systems Researcher at IIT Jodhpur."
+      content="Sandeep Prasad Gond — Data Science, ML/DL & Quantum Cryptography at IIT Jodhpur."
     />
     <title>Sandeep Prasad Gond — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,10 +33,11 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/Portfolio/assets/index-CexwV9HL.js"></script>
-    <link rel="stylesheet" crossorigin href="/Portfolio/assets/index-DZN_JUC4.css">
+    <script type="module" crossorigin src="/Portfolio/assets/index-BTnGo8HP.js"></script>
+    <link rel="modulepreload" crossorigin href="/Portfolio/assets/portfolioData-DFPA6aLH.js">
+    <link rel="stylesheet" crossorigin href="/Portfolio/assets/index-zCKeB1Yn.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
