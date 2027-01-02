@@ -54,7 +54,7 @@ const PILLARS = [
  * subtle scroll-linked drift, and blue/violet/rose dark-mode accents (no green/yellow text).
  */
 const HomeIntro = ({ onNavigate }) => {
-  const { location, resumeLink } = portfolioData.personal;
+  const { resumeLink } = portfolioData.personal;
   const prefersReduced = useReducedMotion();
   const [typedCount, setTypedCount] = useState(0);
   const displayCount = prefersReduced ? CHARS.length : typedCount;
@@ -83,7 +83,7 @@ const HomeIntro = ({ onNavigate }) => {
   return (
     <section id="intro" className="pt-4 pb-16 sm:pt-8 sm:pb-20 w-full min-w-0">
       <motion.div style={{ y: heroShift }} className="space-y-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        {/* <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="font-mono text-[0.8rem] uppercase tracking-[0.14em] text-[var(--accent-sky)]">
             {location}
           </span>
@@ -91,7 +91,7 @@ const HomeIntro = ({ onNavigate }) => {
           <span className="font-mono text-[0.8rem] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
             B.S. Physics · Final Year
           </span>
-        </div>
+        </div> */}
 
         {/* Zero-CLS alphabet-by-alphabet typewriter headline */}
         <h1
